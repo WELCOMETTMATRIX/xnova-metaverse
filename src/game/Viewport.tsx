@@ -19,7 +19,7 @@ export default function Viewport({ children, overlay }: { children: ReactNode; o
   return (
     <div className="fixed inset-0 overflow-hidden bg-background">
       <div ref={wrap} data-world className="absolute inset-0 touch-none">
-        <Canvas shadows dpr={dpr} camera={{ fov: 55, near: 0.1, far: 900, position: [0, 6, 25] }} gl={{ antialias: false, toneMapping: THREE.ACESFilmicToneMapping, powerPreference: "high-performance" }}>
+        <Canvas shadows="percentage" dpr={dpr} camera={{ fov: 55, near: 0.1, far: 900, position: [0, 6, 25] }} gl={{ antialias: false, toneMapping: THREE.ACESFilmicToneMapping, powerPreference: "high-performance" }}>
           <PerformanceMonitor onDecline={() => setDpr((d) => Math.max(1, d - 0.25))} onIncline={() => setDpr((d) => Math.min(max, d + 0.25))} flipflops={4} />
           <RenderProbe />
           {children}

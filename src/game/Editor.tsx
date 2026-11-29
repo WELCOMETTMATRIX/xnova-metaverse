@@ -132,7 +132,7 @@ export default function Editor({ room }: { room?: RoomRow }) {
           <p className="text-[11px] leading-relaxed text-muted-foreground">Pick an item, click to place. Drag arrows to move. R rotate · Ctrl+D copy · Del remove · Ctrl+Z undo.</p>
         </aside>
         <main className="relative min-w-0 flex-1">
-          <Canvas shadows dpr={[1, 1.5]} camera={{ position: [18, 16, 22], fov: 45 }} onPointerMissed={() => !tool && setSelected(null)}>
+          <Canvas shadows="percentage" dpr={[1, 1.5]} camera={{ position: [18, 16, 22], fov: 45 }} onPointerMissed={() => !tool && setSelected(null)}>
             <Suspense fallback={null}>
               <Atmosphere theme={draft.data.settings.theme} fogFar={260} shadowSize={40} post={false} />
             </Suspense>

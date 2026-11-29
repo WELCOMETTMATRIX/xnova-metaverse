@@ -140,7 +140,7 @@ export default function Scene({ products }: { products: Product[] }) {
   return (
     <div className="absolute inset-0">
       <Canvas
-        shadows={shadows}
+        shadows={shadows ? "percentage" : false}
         dpr={[1, 2]}
         camera={{ fov: 54, near: 0.1, far: 900, position: [6, 11, 27] }}
         gl={{ antialias: false, toneMapping: THREE.NoToneMapping, powerPreference: "high-performance" }}
