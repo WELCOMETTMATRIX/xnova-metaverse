@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "8f6e692a-0815-4200-89eb-8e71221d79d7",
-  "project_id": "818da6e7-41a2-41e9-b470-0c4188136cdd",
-  "url": "/__l5e/assets-v1/8f6e692a-0815-4200-89eb-8e71221d79d7/asphalt.jpg",
-  "r2_key": "a/v1/818da6e7-41a2-41e9-b470-0c4188136cdd/8f6e692a-0815-4200-89eb-8e71221d79d7/asphalt.jpg",
-  "original_filename": "asphalt.jpg",
-  "size": 731707,
   "content_type": "image/jpeg",
-  "created_at": "2026-11-29T17:17:42Z"
+  "created_at": "2026-11-29T17:17:42Z",
+  "original_filename": "asphalt.jpg",
+  "project_id": "d50ea857-4d0d-4dd1-9184-51a51ca530d6",
+  "r2_key": "a/v1/d50ea857-4d0d-4dd1-9184-51a51ca530d6/8f6e692a-0815-4200-89eb-8e71221d79d7/asphalt.jpg",
+  "size": 731707,
+  "url": "/__l5e/assets-v1/8f6e692a-0815-4200-89eb-8e71221d79d7/asphalt.jpg",
+  "version": 1
 }
