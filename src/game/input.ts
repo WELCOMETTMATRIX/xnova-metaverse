@@ -14,7 +14,7 @@ export function readMove() {
   const k = input.keys;
   let fwd = (k.has("KeyW") || k.has("ArrowUp") ? 1 : 0) - (k.has("KeyS") || k.has("ArrowDown") ? 1 : 0) - input.joy.y;
   let right = (k.has("KeyD") || k.has("ArrowRight") ? 1 : 0) - (k.has("KeyA") || k.has("ArrowLeft") ? 1 : 0) + input.joy.x;
-  const pad = typeof navigator !== "undefined" ? navigator.getGamepads?.()[0] : null;
+  const pad = readPad();
   if (pad && pad.mapping === "standard") {
     const ax = pad.axes[0] ?? 0, ay = pad.axes[1] ?? 0;
     if (Math.hypot(ax, ay) > 0.16) { right += ax; fwd -= ay; }
@@ -29,6 +29,13 @@ export function readMove() {
   const jump = input.enabled && !editing && (input.jump || k.has("Space"));
   input.jump = false;
   return { fwd, right, sprint: k.has("ShiftLeft") || k.has("ShiftRight"), jump };
+}
+
+// Embedded previews may forbid the Gamepad API and throw on every call; disable it after the first failure.
+let padsAllowed = true;
+function readPad(): Gamepad | null {
+  if (!padsAllowed || typeof navigator === "undefined" || !navigator.getGamepads) return null;
+  try { return navigator.getGamepads()[0] ?? null; } catch { padsAllowed = false; return null; }
 }
 
 export const clampPitch = (p: number) => Math.max(-0.5, Math.min(1.2, p));

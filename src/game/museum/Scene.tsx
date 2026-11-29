@@ -2,7 +2,13 @@ import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber"
 import { Environment, Lightformer, MeshReflectorMaterial } from "@react-three/drei";
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
+import { Suspense } from "react";
 import type { Artwork } from "./collection";
+import Avatar from "../Avatar";
+import { useCharacter } from "../character-store";
+import { useCitizen } from "../profile-api";
+import { normalizeLook } from "../citizen";
+import { createPlayer } from "../sim";
 import { formatUsd, type Market } from "./market";
 import { bannerTexture, glowTexture, labelTexture, marbleTexture, plasterTexture } from "./textures";
 
@@ -14,6 +20,7 @@ const FIRST_Z = -4;
 const EYE = 1.7;
 const WALK_SPEED = 5.5;
 const LOOK_SENS = 0.0042;
+const CAM_DIST = 4.2; // third-person follow distance behind the citizen
 const ART_Y = 4.1;
 const ART_MAX = 3.4;
 
@@ -103,12 +110,17 @@ function Player({ bounds, sculpture, touchMove, resetKey }: {
   const keys = useRef(new Set<string>());
   const look = useRef({ yaw: 0, pitch: -0.02 });
   const vel = useRef(new THREE.Vector3());
+  const body = useMemo(() => createPlayer(0, 0, bounds.maxZ - 1), [bounds.maxZ]);
+  const character = useCharacter();
+  const profile = useCitizen();
+  const lookStyle = normalizeLook(profile.data);
 
   useEffect(() => {
+    body.x = 0; body.z = bounds.maxZ - 1; body.heading = Math.PI;
     camera.position.set(0, EYE, bounds.maxZ - 1);
     look.current = { yaw: 0, pitch: -0.02 };
     vel.current.set(0, 0, 0);
-  }, [resetKey, camera, bounds.maxZ]);
+  }, [resetKey, camera, bounds.maxZ, body]);
 
   useEffect(() => {
     const typing = (e: KeyboardEvent) => {
@@ -169,7 +181,7 @@ function Player({ bounds, sculpture, touchMove, resetKey }: {
     const rx = Math.cos(yaw), rz = -Math.sin(yaw);
     const target = new THREE.Vector3((fx * f + rx * s) * WALK_SPEED * run, 0, (fz * f + rz * s) * WALK_SPEED * run);
     vel.current.lerp(target, 1 - Math.exp(-10 * dt));
-    const p = camera.position;
+    const p = body;
     p.x += vel.current.x * dt;
     p.z += vel.current.z * dt;
     p.x = THREE.MathUtils.clamp(p.x, -HALF_W + 1.2, HALF_W - 1.2);
@@ -177,11 +189,24 @@ function Player({ bounds, sculpture, touchMove, resetKey }: {
     const dx = p.x - sculpture[0], dz = p.z - sculpture[1];
     const d = Math.hypot(dx, dz);
     if (d < 2.6 && d > 0.0001) { p.x = sculpture[0] + (dx / d) * 2.6; p.z = sculpture[1] + (dz / d) * 2.6; }
+    p.vx = vel.current.x; p.vz = vel.current.z;
     const speed = Math.hypot(vel.current.x, vel.current.z);
-    p.y = EYE + Math.sin(performance.now() * 0.009) * 0.025 * Math.min(speed / WALK_SPEED, 1);
+    p.moving = speed / WALK_SPEED;
+    if (speed > 0.1) {
+      const dh = Math.atan2(vel.current.x, vel.current.z) - p.heading;
+      p.heading += Math.atan2(Math.sin(dh), Math.cos(dh)) * (1 - Math.exp(-14 * dt));
+    }
+    // Camera follows behind and above the citizen, looking where the player looks.
+    const back = CAM_DIST * Math.cos(pitch * 0.5);
+    camera.position.set(p.x + Math.sin(yaw) * back, EYE + 0.6 - Math.sin(pitch) * CAM_DIST * 0.6, p.z + Math.cos(yaw) * back);
+    camera.position.x = THREE.MathUtils.clamp(camera.position.x, -HALF_W + 0.4, HALF_W - 0.4);
     camera.rotation.set(pitch, yaw, 0, "YXZ");
   });
-  return null;
+  return (
+    <Suspense fallback={null}>
+      <Avatar character={character} player={body} tint={lookStyle.robot_color} style={lookStyle.robot_style} />
+    </Suspense>
+  );
 }
 
 function Architecture({ start, end, midZ, length }: { start: number; end: number; midZ: number; length: number }) {

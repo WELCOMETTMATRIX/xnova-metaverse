@@ -62,3 +62,6 @@ use the editor.
 - Shop pages are styled by the scoped .theme-atelier class (gold/obsidian tokens + Cinzel/Jost) so the city theme stays untouched; fonts flow through --app-font-* vars.
 - Plaza shop doors (ShopPortals.tsx) are walk-through (no solids) and use the same E-to-enter Near flow as the Creator Hub.
 - 3D asset pointers must belong to this project; re-upload with lovable-assets when importing code from another project.
+- Character transform is only in the phone's Robot screen (CitizenEditor); no city HUD switcher or hotkey, per user request.
+- Museum is third-person with the player's chosen Avatar so games use the citizen's character.
+- Gamepad reads are wrapped in try/catch: embedded previews forbid getGamepads and a throw in useFrame blanks the scene.

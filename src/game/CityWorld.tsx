@@ -26,7 +26,6 @@ import PlazaPeople from "./PlazaPeople";
 import { useCitizen } from "./profile-api";
 import { normalizeLook } from "./citizen";
 import { useCharacter } from "./character-store";
-import CharacterSwitcher from "./CharacterSwitcher";
 import { SHOP_DOORS, type ShopId } from "./ShopPortals";
 import { PartnerLogos } from "@/components/brand/PartnerLogos";
 import { featuredNfts } from "./nft.functions";
@@ -117,7 +116,6 @@ export default function CityWorld() {
               <p className="font-display text-lg font-bold tracking-tight">XNOVA <span className="text-primary">CITY</span></p>
               <p className="font-mono text-[10px] tracking-[0.2em] text-muted-foreground">{district}</p>
             </div>
-            <CharacterSwitcher hotkey />
           </div>
           <div className="absolute right-5 top-5 flex items-center gap-2">
             <button aria-label="Change my lighting" title="Only changes your own view" onClick={cycleTheme} className="glass pointer-events-auto rounded-full p-2.5"><ThemeIcon className="size-4 text-primary" /></button>
@@ -131,7 +129,7 @@ export default function CityWorld() {
               </button>
             </div>
           )}
-          <div className="absolute bottom-5 left-5 hidden font-mono text-[10px] leading-5 text-foreground/70 sm:block">WASD move · SHIFT sprint · SPACE jump · DRAG look · E enter world · V camera · T time · P phone · C transform · 1-6 emotes</div>
+          <div className="absolute bottom-5 left-5 hidden font-mono text-[10px] leading-5 text-foreground/70 sm:block">WASD move · SHIFT sprint · SPACE jump · DRAG look · E enter world · V camera · T time · P phone · 1-6 emotes</div>
           <PartnerLogos compact className="absolute right-5 top-[4.25rem] hidden lg:flex" />
           <EmoteBar player={player} />
           <CitizenCardOverlay />
