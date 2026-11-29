@@ -151,57 +151,72 @@ export function Pedestal({ radius = 0.9, height = 0.35 }: { radius?: number; hei
 }
 
 const coatProfile = [
-  [0.05, 1.62], [0.21, 1.56], [0.2, 1.3], [0.17, 1.1], [0.24, 0.6], [0.28, 0.25],
+  [0.05, 1.62], [0.2, 1.57], [0.215, 1.42], [0.175, 1.18], [0.19, 1.0], [0.25, 0.62], [0.285, 0.28],
 ].map(([x, y]) => new THREE.Vector2(x, y));
-const torsoProfile = [[0.001, 1.72], [0.06, 1.7], [0.19, 1.6], [0.16, 1.4], [0.13, 1.2], [0.17, 1.05], [0.001, 1.0]].map(([x, y]) => new THREE.Vector2(x, y));
+// Fashion-mannequin silhouette: neck, shoulders, chest, narrow waist, hips (realistic 1.85 m proportions).
+const torsoProfile = [
+  [0.001, 1.74], [0.05, 1.735], [0.06, 1.69], [0.16, 1.64], [0.185, 1.58], [0.175, 1.48], [0.165, 1.4],
+  [0.135, 1.27], [0.128, 1.2], [0.15, 1.1], [0.175, 1.0], [0.168, 0.94], [0.12, 0.9], [0.001, 0.88],
+].map(([x, y]) => new THREE.Vector2(x, y));
+const legProfile = [[0.001, 0.0], [0.035, 0.02], [0.04, 0.12], [0.05, 0.3], [0.042, 0.45], [0.05, 0.5], [0.07, 0.72], [0.085, 0.86], [0.06, 0.92], [0.001, 0.93]].map(([x, y]) => new THREE.Vector2(x, y));
+const armProfile = [[0.001, 0.0], [0.025, 0.02], [0.03, 0.12], [0.036, 0.28], [0.032, 0.33], [0.045, 0.48], [0.055, 0.6], [0.045, 0.64], [0.001, 0.65]].map(([x, y]) => new THREE.Vector2(x, y));
 
 export function Mannequin({ product, position, rotationY = 0, skin = "black", base = true }: { product: Product; position: [number, number, number]; rotationY?: number; skin?: "black" | "white"; base?: boolean }) {
   const ref = useRef<THREE.Group>(null);
   useInteractive(ref);
-  const body = skin === "black" ? { color: "#060607", roughness: 0.12, clearcoat: 1 } : { color: "#f2efe9", roughness: 0.35, clearcoat: 0.4 };
+  // Lacquered gloss (black) or satin gesso (white) like high-end display forms.
+  const body = skin === "black"
+    ? { color: "#08080a", roughness: 0.18, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.04, envMapIntensity: 1.4 }
+    : { color: "#efe9df", roughness: 0.42, metalness: 0, clearcoat: 0.35, clearcoatRoughness: 0.3, sheen: 0.4, sheenColor: "#ffffff" };
   const f = fabric(product.color);
-  const coat = useMemo(() => new THREE.LatheGeometry(coatProfile, 40), []);
-  const torso = useMemo(() => new THREE.LatheGeometry(torsoProfile, 32), []);
+  const coat = useMemo(() => new THREE.LatheGeometry(coatProfile, 64), []);
+  const torso = useMemo(() => new THREE.LatheGeometry(torsoProfile, 64), []);
+  const leg = useMemo(() => new THREE.LatheGeometry(legProfile, 32), []);
+  const arm = useMemo(() => new THREE.LatheGeometry(armProfile, 32), []);
+  const coated = product.kind === "coat";
   return (
     <group ref={ref} position={position} rotation-y={rotationY} userData={{ productId: product.id, focusY: 1.35, focusDist: 2.6 }}>
       {base && <Pedestal />}
       <group position={[0, base ? 0.35 : 0, 0]}>
-        {[-0.09, 0.09].map((x) => (
-          <mesh key={x} position={[x, 0.5, 0]} castShadow>
-            <cylinderGeometry args={[0.06, 0.045, 1.0, 14]} />
-            <meshPhysicalMaterial {...(product.kind === "coat" ? f : body)} />
+        {/* legs with a relaxed contrapposto stance */}
+        {[[-0.085, 0.04], [0.085, -0.06]].map(([x, r]) => (
+          <mesh key={String(x)} geometry={leg} position={[x!, 0.02, 0]} rotation-z={r!} scale={[1, 0.97, 0.92]} castShadow>
+            <meshPhysicalMaterial {...(coated ? f : body)} />
           </mesh>
         ))}
         {[-0.09, 0.09].map((x) => (
-          <mesh key={`b${x}`} position={[x, 0.06, 0.04]}>
-            <boxGeometry args={[0.1, 0.12, 0.24]} />
-            <meshPhysicalMaterial color="#050505" roughness={0.15} clearcoat={1} />
+          <mesh key={`b${x}`} position={[x, 0.045, 0.05]} castShadow>
+            <capsuleGeometry args={[0.04, 0.14, 6, 16]} />
+            <meshPhysicalMaterial color="#0b0b0c" roughness={0.12} clearcoat={1} />
           </mesh>
         ))}
-        <mesh geometry={torso} castShadow>
+        <mesh geometry={torso} scale={[1, 1, 0.72]} castShadow>
           <meshPhysicalMaterial {...body} />
         </mesh>
-        <mesh geometry={coat} castShadow>
+        <mesh geometry={coat} scale={[1, 1, 0.78]} castShadow>
           <meshPhysicalMaterial {...f} side={THREE.DoubleSide} />
         </mesh>
+        {/* shoulders + arms hanging naturally, hands slightly forward */}
         {[-1, 1].map((s) => (
-          <mesh key={s} position={[s * 0.25, 1.28, 0]} rotation-z={s * 0.12} castShadow>
-            <cylinderGeometry args={[0.055, 0.045, 0.62, 12]} />
-            <meshPhysicalMaterial {...f} />
-          </mesh>
+          <group key={s} position={[s * 0.2, 1.6, 0]} rotation-z={s * 0.09} rotation-x={0.06}>
+            <mesh castShadow><sphereGeometry args={[0.062, 24, 16]} /><meshPhysicalMaterial {...f} /></mesh>
+            <mesh geometry={arm} rotation-x={Math.PI} castShadow><meshPhysicalMaterial {...f} /></mesh>
+            <mesh position={[0, -0.7, 0.015]} scale={[0.55, 1, 0.3]} castShadow>
+              <capsuleGeometry args={[0.05, 0.08, 6, 16]} />
+              <meshPhysicalMaterial {...body} />
+            </mesh>
+          </group>
         ))}
-        <mesh position={[0, 1.78, 0]}>
-          <cylinderGeometry args={[0.045, 0.05, 0.12, 12]} />
+        <mesh position={[0, 1.79, 0]} castShadow>
+          <cylinderGeometry args={[0.048, 0.056, 0.13, 24]} />
           <meshPhysicalMaterial {...body} />
         </mesh>
-        <mesh position={[0, 1.93, 0]} scale={[1, 1.22, 1.05]} castShadow>
-          <sphereGeometry args={[0.105, 32, 24]} />
-          <meshPhysicalMaterial {...body} />
-        </mesh>
-        <mesh position={[0, 1.95, 0.075]} scale={[1, 0.35, 0.5]}>
-          <sphereGeometry args={[0.1, 24, 12]} />
-          <meshPhysicalMaterial color="#0a1220" metalness={1} roughness={0.05} />
-        </mesh>
+        {/* faceless sculpted head: egg skull, jaw, brow and nose ridge */}
+        <group position={[0, 1.95, 0]} rotation-x={-0.08}>
+          <mesh scale={[0.92, 1.18, 1.02]} castShadow><sphereGeometry args={[0.1, 48, 32]} /><meshPhysicalMaterial {...body} /></mesh>
+          <mesh position={[0, -0.07, 0.035]} scale={[0.7, 0.55, 0.75]}><sphereGeometry args={[0.09, 32, 20]} /><meshPhysicalMaterial {...body} /></mesh>
+          <mesh position={[0, 0.0, 0.094]} scale={[0.22, 0.6, 0.35]}><sphereGeometry args={[0.06, 20, 14]} /><meshPhysicalMaterial {...body} /></mesh>
+        </group>
       </group>
     </group>
   );

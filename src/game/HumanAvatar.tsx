@@ -115,3 +115,7 @@ export default function HumanAvatar({ player, character, hidden = false, npc = f
 
 useGLTF.preload(boyModel.url);
 useGLTF.preload(girlModel.url);
+
+// Load both humans up front so switching characters or entering a room never shows an empty frame.
+useGLTF.preload(boyModel.url);
+useGLTF.preload(girlModel.url);

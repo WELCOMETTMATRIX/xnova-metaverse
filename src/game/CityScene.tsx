@@ -238,7 +238,9 @@ function Citizens() {
     });
     void st;
   });
-  return <>{players.map((p, i) => <Suspense key={i} fallback={null}><Avatar player={p} npc tint={walkers[i]!.tint} /></Suspense>)}</>;
+  // Humans are the primary citizens: two of every three walkers are cute humans in varied clothes, the rest robots.
+  const CLOTHES = ["#2b4c7e", "#c0392b", "#f2efe9", "#1f1f24", "#3e8e5a", "#d9a441", "#8e5ac8", "#e85d75"];
+  return <>{players.map((p, i) => { const ch = i % 3 === 2 ? "robot" : i % 2 ? "girl" : "boy"; return <Suspense key={i} fallback={null}><Avatar player={p} npc character={ch} outfit={ch !== "robot"} clothes={{ top: CLOTHES[i % CLOTHES.length]!, bottom: CLOTHES[(i * 3 + 3) % CLOTHES.length]! }} tint={walkers[i]!.tint} /></Suspense>; })}</>;
 }
 
 function Fountain() {

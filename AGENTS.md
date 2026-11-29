@@ -56,7 +56,7 @@ use the editor.
 - Remixes can drop the auth.users → handle_new_user trigger; verify it exists after a remix.
 
 ## Merged shopping districts (HoloMall + Boutique)
-- Humans are primary (default "boy"), robot secondary. Playable characters are robot | boy | girl (CitizenLook.character); choice lives in character-store (localStorage, mirrored to profiles.character) and syncs via the multiplayer look packet, so peers see it without extra channels.
+- Humans are primary (default "boy"), robot secondary; city NPC walkers are 2/3 humans in varied clothes. Human GLBs are preloaded to avoid blank frames on switch. Playable characters are robot | boy | girl (CitizenLook.character); choice lives in character-store (localStorage, mirrored to profiles.character) and syncs via the multiplayer look packet, so peers see it without extra channels.
 - Avatar.tsx is the single body switch (RobotAvatar / HumanAvatar) and owns the transform burst (TransformFx + PopIn); add new characters there, not at call sites.
 - HoloMall (/mall) and the Boutique (/boutique) are both templates stocked from the project's live catalog (catalogQuery, PRINTIFY_API_TOKEN server-side); no token UI in shops. Boutique maps it with fromCatalog.
 - Shops show only ShopNav (Main area, Men, Women, Accessories, Back to the city, Your bag) and share the Bag/cart; visitors walk as their own citizen via game Avatar.

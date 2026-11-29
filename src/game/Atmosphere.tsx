@@ -25,7 +25,9 @@ export default function Atmosphere({ theme, fogFar = 320, shadowSize = 60, post 
         intensity={t.sunI}
         color={t.sunColor}
         castShadow
-        shadow-mapSize={high ? [2048, 2048] : [1024, 1024]}
+        shadow-mapSize={high ? [4096, 4096] : [1024, 1024]}
+        shadow-normalBias={0.02}
+        shadow-radius={high ? 4 : 2}
         shadow-bias={-0.0004}
         shadow-camera-left={-shadowSize}
         shadow-camera-right={shadowSize}
@@ -33,14 +35,14 @@ export default function Atmosphere({ theme, fogFar = 320, shadowSize = 60, post 
         shadow-camera-bottom={-shadowSize}
         shadow-camera-far={400}
       />
-      <Environment resolution={128}>
+      <Environment resolution={high ? 256 : 128}>
         <Lightformer intensity={theme === "night" ? 0.6 : 2} color={t.hemiSky} position={[0, 6, 0]} rotation-x={Math.PI / 2} scale={[20, 20, 1]} />
         <Lightformer intensity={1.2} color={t.sunColor} position={[-6, 2, -2]} rotation-y={Math.PI / 2} scale={[20, 2, 1]} />
         <Lightformer intensity={0.8} color="#88a4c8" position={[6, 2, 2]} rotation-y={-Math.PI / 2} scale={[20, 2, 1]} />
       </Environment>
       {post && (
         <EffectComposer multisampling={high ? 4 : 0}>
-          {high && <N8AO aoRadius={2.2} intensity={2.4} distanceFalloff={1} quality="medium" />}
+          {high && <N8AO aoRadius={2.2} intensity={2.4} distanceFalloff={1} quality={"high"} />}
           {!high && <SMAA />}
           <Bloom intensity={theme === "night" ? 0.9 : 0.45} luminanceThreshold={0.85} luminanceSmoothing={0.2} mipmapBlur />
           <HueSaturation saturation={theme === "night" ? 0.12 : 0.08} />
