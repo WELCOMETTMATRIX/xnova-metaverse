@@ -64,7 +64,7 @@ function RobotAvatar({ player, hidden = false, tint, npc = false, style = "class
 type AvatarProps = { player: Player; hidden?: boolean; tint?: string; npc?: boolean; style?: RobotStyle; character?: Character; outfit?: boolean; clothes?: { top: string | null; bottom: string | null } };
 
 /** Citizen body: the procedural robot or a cute human, with a transform burst whenever the character changes. */
-export default function Avatar({ character = "robot", outfit, clothes, ...props }: AvatarProps) {
+export default function Avatar({ character = "boy", outfit, clothes, ...props }: AvatarProps) {
   const first = useRef(character);
   const [burst, setBurst] = useState(0);
   useEffect(() => { if (character !== first.current) { first.current = character; setBurst((b) => b + 1); } }, [character]);

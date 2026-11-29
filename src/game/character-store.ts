@@ -10,7 +10,7 @@ type State = { character: Character; switchedAt: number; set: (c: Character) => 
 export const characterStore = create<State>()(
   persist(
     (set, get) => ({
-      character: "robot",
+      character: "boy",
       switchedAt: 0,
       set: (character) => {
         if (character === get().character) return;
@@ -32,10 +32,10 @@ export function useCharacter(): Character {
     void characterStore.persist.rehydrate();
   }, []);
   const c = characterStore((s) => s.character);
-  return isCharacter(c) ? c : "robot";
+  return isCharacter(c) ? c : "boy";
 }
 
 /** Next character in the cycle, used by the C key. */
 export function nextCharacter(c: Character): Character {
-  return c === "robot" ? "boy" : c === "boy" ? "girl" : "robot";
+  return c === "boy" ? "girl" : c === "girl" ? "robot" : "boy";
 }

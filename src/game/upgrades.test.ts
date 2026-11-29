@@ -19,8 +19,8 @@ describe("requested upgrades", () => {
     expect(browser.snapshot().tabs[0]?.url).toBe("https://example.com/changed");
   });
   it("supports both robot styles and persists the chosen color", () => {
-    expect(normalizeLook({ robot_style: "classic", robot_color: "#123456" })).toEqual({ robot_style: "classic", robot_color: "#123456", character: "robot" });
-    expect(normalizeLook({ robot_style: "nova", robot_color: "#abcdef" })).toEqual({ robot_style: "nova", robot_color: "#abcdef", character: "robot" });
+    expect(normalizeLook({ robot_style: "classic", robot_color: "#123456" })).toEqual({ robot_style: "classic", robot_color: "#123456", character: "boy" });
+    expect(normalizeLook({ robot_style: "nova", robot_color: "#abcdef" })).toEqual({ robot_style: "nova", robot_color: "#abcdef", character: "boy" });
   });
   it("allows a valid edited username", () => { expect(validUsername("Nova Citizen")).toBe(true); expect(validUsername(" ")).toBe(false); });
   it("retains all 21 uploaded NFT item references", () => { expect(FEATURED_NFT_URLS).toHaveLength(21); expect(FEATURED_NFT_URLS.every((u) => nftLocation(u) !== null)).toBe(true); });

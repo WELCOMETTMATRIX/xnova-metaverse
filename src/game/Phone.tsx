@@ -26,7 +26,7 @@ const CORE: { id: Screen; label: string; icon: string; hue: number }[] = [
   { id: "phone", label: "Phone", icon: "📞", hue: 140 },
   { id: "messages", label: "Messages", icon: "💬", hue: 150 },
   { id: "community", label: "Community", icon: "🏙️", hue: 150 },
-  { id: "robot", label: "Robot", icon: "🤖", hue: 35 },
+  { id: "robot", label: "Character", icon: "🧑", hue: 35 },
   { id: "games", label: "Games", icon: "🎮", hue: 20 },
   { id: "shops", label: "Shops", icon: "🛍️", hue: 50 },
   { id: "rooms", label: "Worlds", icon: "🌐", hue: 210 },
