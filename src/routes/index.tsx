@@ -1,23 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
+import CityWorld from "@/game/CityWorld";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  ssr: false,
+  head: () => ({
+    meta: [
+      { title: "XNOVA City — Explore, Build & Play" },
+      { name: "description", content: "Walk a living 3D city, open XNOVA apps from your phone, and enter rooms and minigames made by players." },
+      { property: "og:title", content: "XNOVA City — Explore, Build & Play" },
+      { property: "og:description", content: "A 3D metaverse city with a player phone, room creator and minigame editor." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: CityWorld,
 });
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}

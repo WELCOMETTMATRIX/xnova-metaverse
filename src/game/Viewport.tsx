@@ -1,0 +1,30 @@
+import { Canvas } from "@react-three/fiber";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { PerformanceMonitor } from "@react-three/drei";
+import { useViewPreferences } from "./view-preferences";
+import * as THREE from "three";
+import { attachInput } from "./input";
+import RenderProbe from "./RenderProbe";
+
+/** Full-screen canvas wrapper that owns input listeners. */
+export default function Viewport({ children, overlay }: { children: ReactNode; overlay?: ReactNode }) {
+  const wrap = useRef<HTMLDivElement>(null);
+  useEffect(() => (wrap.current ? attachInput(wrap.current) : undefined), []);
+  const high = useViewPreferences().quality === "high";
+  const max = high ? 1.75 : 1.25;
+  // Drop resolution on slow devices instead of stuttering; recover when frames are fast again.
+  const [dpr, setDpr] = useState(max);
+  useEffect(() => setDpr(max), [max]);
+  return (
+    <div className="fixed inset-0 overflow-hidden bg-background">
+      <div ref={wrap} data-world className="absolute inset-0 touch-none">
+        <Canvas shadows dpr={dpr} camera={{ fov: 55, near: 0.1, far: 900, position: [0, 6, 25] }} gl={{ antialias: false, toneMapping: THREE.ACESFilmicToneMapping, powerPreference: "high-performance" }}>
+          <PerformanceMonitor onDecline={() => setDpr((d) => Math.max(0.75, d - 0.25))} onIncline={() => setDpr((d) => Math.min(max, d + 0.25))} flipflops={4} />
+          <RenderProbe />
+          {children}
+        </Canvas>
+      </div>
+      <div className="pointer-events-none absolute inset-0">{overlay}</div>
+    </div>
+  );
+}

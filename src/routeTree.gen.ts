@@ -10,33 +10,128 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as BoutiqueRouteImport } from './routes/boutique'
+import { Route as MallRouteImport } from './routes/mall'
+import { Route as MuseumRouteImport } from './routes/museum'
+import { Route as CreateIndexRouteImport } from './routes/create/index'
+import { Route as CreateIdRouteImport } from './routes/create/$id'
+import { Route as RoomIdRouteImport } from './routes/room/$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BoutiqueRoute = BoutiqueRouteImport.update({
+  id: '/boutique',
+  path: '/boutique',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MallRoute = MallRouteImport.update({
+  id: '/mall',
+  path: '/mall',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MuseumRoute = MuseumRouteImport.update({
+  id: '/museum',
+  path: '/museum',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CreateIndexRoute = CreateIndexRouteImport.update({
+  id: '/create/',
+  path: '/create/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CreateIdRoute = CreateIdRouteImport.update({
+  id: '/create/$id',
+  path: '/create/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoomIdRoute = RoomIdRouteImport.update({
+  id: '/room/$id',
+  path: '/room/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/boutique': typeof BoutiqueRoute
+  '/mall': typeof MallRoute
+  '/museum': typeof MuseumRoute
+  '/create/$id': typeof CreateIdRoute
+  '/room/$id': typeof RoomIdRoute
+  '/create/': typeof CreateIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/boutique': typeof BoutiqueRoute
+  '/mall': typeof MallRoute
+  '/museum': typeof MuseumRoute
+  '/create/$id': typeof CreateIdRoute
+  '/room/$id': typeof RoomIdRoute
+  '/create': typeof CreateIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/boutique': typeof BoutiqueRoute
+  '/mall': typeof MallRoute
+  '/museum': typeof MuseumRoute
+  '/create/$id': typeof CreateIdRoute
+  '/room/$id': typeof RoomIdRoute
+  '/create/': typeof CreateIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/boutique'
+    | '/mall'
+    | '/museum'
+    | '/create/$id'
+    | '/room/$id'
+    | '/create/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/auth'
+    | '/boutique'
+    | '/mall'
+    | '/museum'
+    | '/create/$id'
+    | '/room/$id'
+    | '/create'
+  id:
+    | '__root__'
+    | '/'
+    | '/auth'
+    | '/boutique'
+    | '/mall'
+    | '/museum'
+    | '/create/$id'
+    | '/room/$id'
+    | '/create/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthRoute: typeof AuthRoute
+  BoutiqueRoute: typeof BoutiqueRoute
+  MallRoute: typeof MallRoute
+  MuseumRoute: typeof MuseumRoute
+  CreateIdRoute: typeof CreateIdRoute
+  RoomIdRoute: typeof RoomIdRoute
+  CreateIndexRoute: typeof CreateIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +143,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/boutique': {
+      id: '/boutique'
+      path: '/boutique'
+      fullPath: '/boutique'
+      preLoaderRoute: typeof BoutiqueRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mall': {
+      id: '/mall'
+      path: '/mall'
+      fullPath: '/mall'
+      preLoaderRoute: typeof MallRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/museum': {
+      id: '/museum'
+      path: '/museum'
+      fullPath: '/museum'
+      preLoaderRoute: typeof MuseumRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/create/': {
+      id: '/create/'
+      path: '/create'
+      fullPath: '/create/'
+      preLoaderRoute: typeof CreateIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/create/$id': {
+      id: '/create/$id'
+      path: '/create/$id'
+      fullPath: '/create/$id'
+      preLoaderRoute: typeof CreateIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/room/$id': {
+      id: '/room/$id'
+      path: '/room/$id'
+      fullPath: '/room/$id'
+      preLoaderRoute: typeof RoomIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthRoute: AuthRoute,
+  BoutiqueRoute: BoutiqueRoute,
+  MallRoute: MallRoute,
+  MuseumRoute: MuseumRoute,
+  CreateIdRoute: CreateIdRoute,
+  RoomIdRoute: RoomIdRoute,
+  CreateIndexRoute: CreateIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
