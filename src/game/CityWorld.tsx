@@ -13,7 +13,11 @@ import EmoteBar from "./EmoteBar";
 import { createPlayer, type Player } from "./sim";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
-import { CITY_HALF, CITY_SOLIDS, DISTRICTS } from "./city";
+import { CITY_HALF, CITY_SOLIDS, DISTRICTS, HELP_BOT } from "./city";
+import CityCars from "./CityCars";
+import HelpBot from "./HelpBot";
+import HelpPanel from "./HelpPanel";
+import { phone } from "./phone-store";
 import { listPublished } from "./rooms-api";
 import { input } from "./input";
 import { sfx } from "./sfx";
@@ -34,7 +38,7 @@ import { browser } from "./browser-store";
 import { FEATURED_MODELS, mergeGallery } from "./nft-models";
 import { FEATURED_NFT_URLS } from "./nft-data";
 
-type Near = { kind: "room"; i: number } | { kind: "hub" } | { kind: "shop"; id: ShopId } | null;
+type Near = { kind: "room"; i: number } | { kind: "hub" } | { kind: "shop"; id: ShopId } | { kind: "bot" } | null;
 const THEMES: Theme[] = ["dusk", "night", "noon"];
 
 export default function CityWorld() {
@@ -44,7 +48,7 @@ export default function CityWorld() {
   const profile = useCitizen();
   const character = useCharacter();
   const outfit = useOutfit();
-  const look = useMemo(() => ({ ...normalizeLook(profile.data), character, ...(outfit.top ? { top: outfit.top } : {}), ...(outfit.bottom ? { bottom: outfit.bottom } : {}) }), [profile.data, character, outfit.top, outfit.bottom]);
+  const look = useMemo(() => ({ ...normalizeLook(profile.data), character, ...(outfit.top ? { top: outfit.top } : {}), ...(outfit.bottom ? { bottom: outfit.bottom } : {}), ...(outfit.hat !== "none" ? { hat: outfit.hat, hatColor: outfit.hatColor } : {}), ...(outfit.glasses !== "none" ? { glasses: outfit.glasses } : {}) }), [profile.data, character, outfit.top, outfit.bottom, outfit.hat, outfit.hatColor, outfit.glasses]);
   const [instance, setInstance] = useState("1");
   const name = profile.data?.display_name ?? (user ? displayName(user) : "Guest citizen");
   const live = useLiveRoom(`plaza-${instance}`, player, name, user?.id ?? null, look);
@@ -55,6 +59,7 @@ export default function CityWorld() {
   useEffect(() => { viewPreferences.load(); }, []);
   const cycleTheme = useCallback(() => viewPreferences.set({ theme: THEMES[(THEMES.indexOf(viewPreferences.get().theme) + 1) % THEMES.length] ?? "dusk" }), []);
   const [near, setNear] = useState<Near>(null);
+  const [guide, setGuide] = useState(false);
   const [district, setDistrict] = useState("NOVA PLAZA");
   const nearRef = useRef<Near>(null);
   const q = useQuery({ queryKey: ["rooms", "published"], queryFn: listPublished });
@@ -76,6 +81,7 @@ export default function CityWorld() {
     if (n.kind === "room") { const r = roomsRef.current[n.i]; if (r) { sfx.portal(); nav({ to: "/room/$id", params: { id: r.id } }); } }
     if (n.kind === "hub") { sfx.portal(); nav({ to: "/create" }); }
     if (n.kind === "shop") { sfx.portal(); nav({ to: n.id === "mall" ? "/mall" : "/boutique" }); }
+    if (n.kind === "bot") { sfx.transform(); setGuide((g) => !g); }
   }, [nav]);
 
   useEffect(() => {
@@ -96,9 +102,10 @@ export default function CityWorld() {
     let found: Near = null, best = 3.2;
     portalLayout(roomsRef.current.length).forEach((p, i) => { const d = Math.hypot(player.x - p.x, player.z - p.z); if (d < best && roomsRef.current[i]) { best = d; found = { kind: "room", i }; } });
     if (Math.hypot(player.x - HUB_DOOR.x, player.z - HUB_DOOR.z) < 4) found = { kind: "hub" };
+    if (Math.hypot(player.x - HELP_BOT.x, player.z - HELP_BOT.z) < 2.6) found = { kind: "bot" };
     for (const d of SHOP_DOORS) if (Math.hypot(player.x - d.x, player.z - d.z) < 3.2) found = { kind: "shop", id: d.id };
     const prev = nearRef.current;
-    if (JSON.stringify(prev) !== JSON.stringify(found)) { nearRef.current = found; setNear(found); }
+    if (JSON.stringify(prev) !== JSON.stringify(found)) { nearRef.current = found; setNear(found); if ((found as Near)?.kind !== "bot") setGuide(false); }
     let dn = "", dd = Infinity;
     for (const d of DISTRICTS) { const v = Math.hypot(player.x - d.x, player.z - d.z); if (v < dd) { dd = v; dn = d.name; } }
     setDistrict((o) => (o === dn ? o : dn));
@@ -106,7 +113,7 @@ export default function CityWorld() {
 
   const teleport = useCallback((x: number, z: number) => { player.x = x; player.z = z; player.y = 0; player.vx = player.vz = 0; }, [player]);
 
-  const label = near?.kind === "room" ? `Enter “${rooms[near.i]?.title}”` : near?.kind === "hub" ? "Enter Creator Hub — build a room or game" : near?.kind === "shop" ? (near.id === "mall" ? "Enter HoloMall — MEMEX CORP flagship" : "Enter the Boutique — your own 3D store") : null;
+  const label = near?.kind === "room" ? `Enter “${rooms[near.i]?.title}”` : near?.kind === "hub" ? "Enter Creator Hub — build a room or game" : near?.kind === "bot" ? (guide ? "Close the guide" : "Talk to NOVA, the city guide") : near?.kind === "shop" ? (near.id === "mall" ? "Enter HoloMall — MEMEX CORP flagship" : "Enter the Boutique — your own 3D store") : null;
   const ThemeIcon = theme === "dusk" ? Sunset : theme === "night" ? Moon : Sun;
 
   return (
@@ -135,6 +142,7 @@ export default function CityWorld() {
           <PartnerLogos compact className="absolute right-5 top-[4.25rem] hidden lg:flex" />
           <EmoteBar player={player} />
           <CitizenCardOverlay />
+          {guide && <HelpPanel close={() => setGuide(false)} teleport={teleport} openPhone={() => phone.openApp("gear")} />}
           <PlazaPeople live={live} instance={instance} setInstance={setInstance} />
           <Browser />
           <Phone onTeleport={teleport} playerPos={() => ({ x: player.x, z: player.z })} />
@@ -144,6 +152,8 @@ export default function CityWorld() {
       <Atmosphere theme={theme} fogFar={340} shadowSize={50} />
       <CityScene theme={theme} rooms={rooms} nfts={nfts} products={store.data?.items ?? []} />
       <Suspense fallback={null}><Avatar character={look.character} player={player} tint={look.robot_color} style={look.robot_style} /></Suspense>
+      <Suspense fallback={null}><CityCars /></Suspense>
+      <Suspense fallback={null}><HelpBot player={player} near={near?.kind === "bot"} /></Suspense>
       <Multiplayer live={live} />
       <PlayerRig player={player} getSolids={() => CITY_SOLIDS} half={CITY_HALF} floor={0} onStep={onStep} />
       <ShadowFollow player={player} />

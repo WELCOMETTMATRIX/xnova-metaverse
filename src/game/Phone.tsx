@@ -18,15 +18,17 @@ import PhoneApp from "./PhoneApp";
 import { MEMEXCORP } from "./memexcorp";
 import { PartnerLogos } from "@/components/brand/PartnerLogos";
 import { useCitizen } from "./profile-api";
+import GearApp from "./GearApp";
 import { useViewPreferences, viewPreferences } from "./view-preferences";
 
-type Screen = "home" | "links" | "rooms" | "studio" | "map" | "messages" | "about" | "profile" | "settings" | "community" | "robot" | "memexcorp" | "phone" | "games" | "shops";
+type Screen = "home" | "links" | "rooms" | "studio" | "map" | "messages" | "about" | "profile" | "settings" | "community" | "robot" | "memexcorp" | "phone" | "games" | "shops" | "gear";
 
 const CORE: { id: Screen; label: string; icon: string; hue: number }[] = [
   { id: "phone", label: "Phone", icon: "📞", hue: 140 },
   { id: "messages", label: "Messages", icon: "💬", hue: 150 },
   { id: "community", label: "Community", icon: "🏙️", hue: 150 },
   { id: "robot", label: "Character", icon: "🧑", hue: 35 },
+  { id: "gear", label: "Hats & Glasses", icon: "🎩", hue: 300 },
   { id: "games", label: "Games", icon: "🎮", hue: 20 },
   { id: "shops", label: "Shops", icon: "🛍️", hue: 50 },
   { id: "rooms", label: "Worlds", icon: "🌐", hue: 210 },
@@ -91,6 +93,7 @@ export default function Phone({ onTeleport, playerPos }: { onTeleport?: (x: numb
               {screen === "phone" && <PhoneApp onSignIn={() => { setOpen(false); nav({ to: "/auth" }); }} />}
               {screen === "messages" && <Messages close={() => setOpen(false)} onSignIn={() => { setOpen(false); nav({ to: "/auth" }); }} />}
               {screen === "games" && <GamesApp close={() => setOpen(false)} />}
+              {screen === "gear" && <GearApp />}
               {screen === "shops" && <ShopsApp close={() => setOpen(false)} />}
               {screen === "rooms" && <RoomsApp close={() => setOpen(false)} />}
               {screen === "studio" && <Studio close={() => setOpen(false)} />}

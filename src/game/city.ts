@@ -43,11 +43,32 @@ export const PLAZA_OBJECTS: RoomObject[] = [-1, 1].flatMap((side) => [
   makeObject("plant", side * 16, 3), makeObject("plant", side * 16, 15),
 ]);
 
+/** Parked cars along the avenues just outside the plaza (rendering and collision share this list). */
+export type ParkedCar = { x: number; z: number; rot: number; model: 0 | 1 };
+export const CAR_LEN = 4.6, CAR_WID = 1.95, CAR_H = 1.5;
+export const PARKED_CARS: ParkedCar[] = (() => {
+  const out: ParkedCar[] = [];
+  let k = 0;
+  for (const side of [-1, 1]) for (let i = 0; i < 6; i++) {
+    const along = 62 + i * 13;
+    out.push({ x: 34 + side * 3.6, z: along, rot: 0, model: (k++ % 2) as 0 | 1 });
+    out.push({ x: -34 + side * 3.6, z: -along, rot: Math.PI, model: (k++ % 2) as 0 | 1 });
+    out.push({ x: along, z: -34 + side * 3.6, rot: Math.PI / 2, model: (k++ % 2) as 0 | 1 });
+  }
+  return out;
+})();
+/** Loop the driving cars follow (a square of avenues around the plaza), in the right-hand lane. */
+export const DRIVE_LOOP = 68;
+/** Help robot standing near the spawn. */
+export const HELP_BOT = { x: 5.5, z: 20 };
+
 export function citySolids(): Solid[] {
   const s: Solid[] = TOWERS.map((t) => ({ x: t.x, y: 0, z: t.z, w: t.w, h: t.h, d: t.d }));
   s.push({ x: 0, y: 0, z: 0, w: 9, h: 1.2, d: 9 }); // monument base
   s.push({ x: HUB.x, y: 0, z: HUB.z - 3, w: HUB.w, h: HUB.h, d: HUB.d - 6 });
   s.push(...solidsOf(PLAZA_OBJECTS));
+  for (const c of PARKED_CARS) { const side = Math.abs(Math.sin(c.rot)) > 0.5; s.push({ x: c.x, y: 0, z: c.z, w: side ? CAR_LEN : CAR_WID, h: CAR_H, d: side ? CAR_WID : CAR_LEN }); }
+  s.push({ x: HELP_BOT.x, y: 0, z: HELP_BOT.z, w: 0.9, h: 1.8, d: 0.9 });
   return s;
 }
 export const CITY_SOLIDS = citySolids();

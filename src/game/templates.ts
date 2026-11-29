@@ -50,4 +50,26 @@ export const TEMPLATES: { id: string; name: string; desc: string; make: () => Ro
       return { settings: { ...DEFAULT_SETTINGS, theme: "night" }, objects: objs };
     },
   },
+  {
+    id: "holomall", name: "HoloMall shop", desc: "Obsidian and gold store: display podiums, runway, screens and a live link to your shop", make: () => {
+      const gold = "#d8b46a", obsidian = "#15141a";
+      const objs: RoomObject[] = [o("floor", 0, -10, -0.3, { w: 30, d: 34, color: obsidian }), o("spawn", 0, 5)];
+      objs.push(o("wall", -15, -10, 0, { w: 34, h: 8, rot: 1, color: "#1d1b22" }), o("wall", 15, -10, 0, { w: 34, h: 8, rot: 1, color: "#1d1b22" }), o("wall", 0, -27, 0, { w: 30, h: 8, color: "#1d1b22" }));
+      objs.push(o("screen", 0, -26.6, 1.5, { w: 10, h: 3.5, text: "HOLOMALL" }), o("platform", 0, -14, 0, { w: 4, d: 16, h: 0.35, color: gold }));
+      [-9, 9].forEach((x) => [-2, -9, -16].forEach((z) => objs.push(o("platform", x, z, 0, { w: 2.4, d: 2.4, h: 0.8, color: "#2a2730" }), o("statue", x, z, 0.8, { color: x < 0 ? "#f2efe8" : "#121212" }), o("lamp", x + (x < 0 ? -3.6 : 3.6), z))));
+      objs.push(o("webview", 14.6, -20, 0.6, { rot: 1, w: 5, h: 3, text: "https://memexcorp.printify.me" }), o("sofa", -5, 2), o("sofa", 5, 2), o("plant", -13, 4), o("plant", 13, 4));
+      return { settings: { ...DEFAULT_SETTINGS, theme: "night" }, objects: objs };
+    },
+  },
+  {
+    id: "boutique", name: "Boutique", desc: "Bright marble boutique with mannequins, glass vitrines and your store page", make: () => {
+      const objs: RoomObject[] = [o("floor", 0, -8, -0.3, { w: 24, d: 26, color: "#ece6db" }), o("spawn", 0, 4)];
+      objs.push(o("wall", -12, -8, 0, { w: 26, h: 6, rot: 1, color: "#f6f1e7" }), o("wall", 12, -8, 0, { w: 26, h: 6, rot: 1, color: "#f6f1e7" }), o("wall", 0, -21, 0, { w: 24, h: 6, color: "#f6f1e7" }));
+      objs.push(o("screen", 0, -20.6, 1.2, { w: 7, h: 2.4, text: "BOUTIQUE" }));
+      [-6, -2, 2, 6].forEach((x, i) => objs.push(o("platform", x, -15, 0, { w: 2, d: 2, h: 0.4, color: "#d9c79c" }), o("statue", x, -15, 0.4, { color: i % 2 ? "#1a1a1a" : "#f4f1ea" })));
+      [-8, 8].forEach((x) => objs.push(o("glass", x, -6, 0, { w: 5, h: 1.2, d: 1.2 }), o("pillar", x, 0, 0, { h: 6, color: "#e6dcc6" }), o("plant", x, 3)));
+      objs.push(o("webview", -11.6, -12, 0.6, { rot: 1, w: 5, h: 3, text: "https://memexcorp.printify.me" }), o("lamp", 0, -4), o("sofa", 0, -9));
+      return { settings: { ...DEFAULT_SETTINGS, theme: "noon" }, objects: objs };
+    },
+  },
 ];

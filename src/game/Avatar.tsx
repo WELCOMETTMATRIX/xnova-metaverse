@@ -6,6 +6,8 @@ import { input } from "./input";
 import type { Character, RobotStyle } from "./citizen";
 import HumanAvatar from "./HumanAvatar";
 import TransformFx from "./TransformFx";
+import HeadGear, { type Gear } from "./Accessories";
+import { useOutfit } from "./outfit-store";
 import { createRobotCharacter } from "./robot/character";
 import { createRobotAnimations } from "./robot/animations";
 import { pickClip, LOOPING_EMOTES } from "./emotes";
@@ -61,18 +63,23 @@ function RobotAvatar({ player, hidden = false, tint, npc = false, style = "class
   return <group ref={root}><group scale={RIG_SCALE}><primitive object={rig.root} /></group></group>;
 }
 
-type AvatarProps = { player: Player; hidden?: boolean; tint?: string; npc?: boolean; style?: RobotStyle; character?: Character; outfit?: boolean; clothes?: { top: string | null; bottom: string | null } };
+type AvatarProps = { player: Player; hidden?: boolean; tint?: string; npc?: boolean; style?: RobotStyle; character?: Character; outfit?: boolean; clothes?: { top: string | null; bottom: string | null } & Partial<Gear> };
 
 /** Citizen body: the procedural robot or a cute human, with a transform burst whenever the character changes. */
 export default function Avatar({ character = "boy", outfit, clothes, ...props }: AvatarProps) {
   const first = useRef(character);
   const [burst, setBurst] = useState(0);
   useEffect(() => { if (character !== first.current) { first.current = character; setBurst((b) => b + 1); } }, [character]);
+  const own = useOutfit();
+  const body = useRef<THREE.Group>(null);
+  const mine = outfit ?? !props.npc;
+  const gear: Gear = clothes?.hat ? { hat: clothes.hat, glasses: clothes.glasses ?? "none", hatColor: clothes.hatColor ?? "#1f2430" } : mine ? { hat: own.hat, glasses: own.glasses, hatColor: own.hatColor } : { hat: "none", glasses: clothes?.glasses ?? "none", hatColor: "#1f2430" };
   return (
     <>
-      <PopIn key={character} player={props.player} animate={burst > 0}>
+      <group ref={body}><PopIn key={character} player={props.player} animate={burst > 0}>
         {character === "robot" ? <RobotAvatar {...props} /> : <HumanAvatar {...props} character={character} outfit={outfit ?? !props.npc} {...(clothes ? { clothes } : {})} />}
-      </PopIn>
+      </PopIn></group>
+      <HeadGear body={body} character={character} gear={gear} />
       {burst > 0 && !props.hidden && <TransformFx key={burst} player={props.player} tint={props.tint} />}
     </>
   );
