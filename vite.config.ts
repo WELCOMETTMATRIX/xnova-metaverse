@@ -10,6 +10,11 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
 export default defineConfig({
+  vite: {
+    server: {
+      allowedHosts: ["sb-1j86k1szhllb.vercel.run"],
+    },
+  },
   nitro: { preset: process.env["VERCEL"] === "1" ? "vercel" : "cloudflare-module" },
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
