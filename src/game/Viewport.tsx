@@ -11,7 +11,8 @@ export default function Viewport({ children, overlay }: { children: ReactNode; o
   const wrap = useRef<HTMLDivElement>(null);
   useEffect(() => (wrap.current ? attachInput(wrap.current) : undefined), []);
   const high = useViewPreferences().quality === "high";
-  const max = high ? 1.75 : 1.25;
+  // Render at the screen's real pixel density (capped) so edges and text stay crisp instead of upscaled.
+  const max = Math.max(1, Math.min(typeof window === "undefined" ? 1 : window.devicePixelRatio || 1, high ? 2 : 1.5));
   // Drop resolution on slow devices instead of stuttering; recover when frames are fast again.
   const [dpr, setDpr] = useState(max);
   useEffect(() => setDpr(max), [max]);
@@ -19,7 +20,7 @@ export default function Viewport({ children, overlay }: { children: ReactNode; o
     <div className="fixed inset-0 overflow-hidden bg-background">
       <div ref={wrap} data-world className="absolute inset-0 touch-none">
         <Canvas shadows dpr={dpr} camera={{ fov: 55, near: 0.1, far: 900, position: [0, 6, 25] }} gl={{ antialias: false, toneMapping: THREE.ACESFilmicToneMapping, powerPreference: "high-performance" }}>
-          <PerformanceMonitor onDecline={() => setDpr((d) => Math.max(0.75, d - 0.25))} onIncline={() => setDpr((d) => Math.min(max, d + 0.25))} flipflops={4} />
+          <PerformanceMonitor onDecline={() => setDpr((d) => Math.max(1, d - 0.25))} onIncline={() => setDpr((d) => Math.min(max, d + 0.25))} flipflops={4} />
           <RenderProbe />
           {children}
         </Canvas>

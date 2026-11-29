@@ -4,13 +4,10 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 
 import { catalogQuery } from "@/lib/mall-printify.functions";
 import { useCart } from "@/lib/cart";
-import { useAppearance } from "@/components/mall/appearance";
 import { useUI } from "@/components/mall/state";
 import { Hud } from "@/components/mall/Hud";
 import { Intro } from "@/components/mall/Intro";
 import { ProductModal } from "@/components/mall/ProductModal";
-import { BackToCity } from "@/components/shop/BackToCity";
-import { characterStore } from "@/game/character-store";
 
 // three.js + the whole mall are browser-only: keep them out of the server bundle.
 const Scene = lazy(() => import("@/components/mall/Scene"));
@@ -45,18 +42,7 @@ function Mall() {
   const openProduct = useUI((s) => s.openProduct);
   const hydrated = useHydrated();
 
-  // Cart and outfit live in this browser; the mall character follows the one chosen in the city.
-  useEffect(() => {
-    void useCart.persist.rehydrate();
-    void Promise.resolve(useAppearance.persist.rehydrate()).then(async () => {
-      await characterStore.persist.rehydrate();
-      const c = characterStore.getState().character;
-      if (c === "boy" || c === "girl") useAppearance.getState().setCharacter(c);
-    });
-    return useAppearance.subscribe((s, prev) => {
-      if (s.character !== prev.character) characterStore.getState().set(s.character);
-    });
-  }, []);
+  useEffect(() => { void useCart.persist.rehydrate(); }, []);
 
   const active = openProduct ? products.find((p) => p.id === openProduct) : undefined;
 
@@ -72,7 +58,6 @@ function Mall() {
       <Hud products={products} {...(data.error ? { error: data.error } : {})} />
       {phase === "intro" && <Intro />}
       {active && <ProductModal product={active} />}
-      <BackToCity />
     </main>
   );
 }

@@ -58,7 +58,11 @@ use the editor.
 ## Merged shopping districts (HoloMall + Boutique)
 - Playable characters are robot | boy | girl (CitizenLook.character); choice lives in character-store (localStorage, mirrored to profiles.character) and syncs via the multiplayer look packet, so peers see it without extra channels.
 - Avatar.tsx is the single body switch (RobotAvatar / HumanAvatar) and owns the transform burst (TransformFx + PopIn); add new characters there, not at call sites.
-- HoloMall (/mall, src/components/mall) uses PRINTIFY_API_TOKEN server-side; the Boutique (/boutique, src/components/boutique) is the reusable store template where each visitor pastes their own Printify token (kept only in their browser).
+- HoloMall (/mall) and the Boutique (/boutique) are both templates stocked from the project's live catalog (catalogQuery, PRINTIFY_API_TOKEN server-side); no token UI in shops. Boutique maps it with fromCatalog.
+- Shops show only ShopNav (Main area, Men, Women, Accessories, Back to the city, Your bag) and share the Bag/cart; visitors walk as their own citizen via game Avatar.
+- Human outfit colours live in outfit-store (localStorage), edited only in the phone Robot screen; HumanAvatar tints its own cloned materials.
+- Room webviews render a live iframe (WebviewPanel, drei Html transform) and fall back to an open-in-tab card when checkEmbed says framing is blocked.
+- Canvases render at real devicePixelRatio (capped 2) with MSAA on high quality; avoid half-res post effects, they blur.
 - Shop pages are styled by the scoped .theme-atelier class (gold/obsidian tokens + Cinzel/Jost) so the city theme stays untouched; fonts flow through --app-font-* vars.
 - Plaza shop doors (ShopPortals.tsx) are walk-through (no solids) and use the same E-to-enter Near flow as the Creator Hub.
 - 3D asset pointers must belong to this project; re-upload with lovable-assets when importing code from another project.

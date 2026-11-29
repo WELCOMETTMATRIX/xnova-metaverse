@@ -72,17 +72,6 @@ function Stepper({ products, slots }: { products: Product[]; slots: Slot[] }) {
       const ang = Math.PI * 0.08 + t * 0.45;
       camera.position.set(Math.sin(ang) * (28 - t * 6), 11 - t * 3.5, Math.cos(ang) * (28 - t * 6));
       camera.lookAt(0, 4.5, -18);
-    } else if (ui.panel === "style") {
-      // Fitting-room camera: step smoothly in front of the character so outfit changes are clear.
-      const frontYaw = player.yaw;
-      const fitDist = 3.1;
-      const desired = new THREE.Vector3(
-        player.x + Math.sin(frontYaw) * fitDist - Math.cos(frontYaw) * 0.55,
-        player.y + 1.15,
-        player.z + Math.cos(frontYaw) * fitDist + Math.sin(frontYaw) * 0.55,
-      );
-      camera.position.lerp(desired, 1 - Math.exp(-7 * dt));
-      camera.lookAt(player.x, player.y + 0.72, player.z);
     } else {
       const dist = player.camDist, pitch = player.camPitch;
       const desired = new THREE.Vector3(
@@ -115,7 +104,7 @@ function Controls() {
       if (k === "shift") input.sprint = down;
       if (k === " " && down) { input.jump = true; e.preventDefault(); }
       if (k === "e" && down) { const ui = useUI.getState(); if (ui.nearest && ui.phase === "play") ui.open(ui.nearest); }
-      if (k === "escape" && down) { const ui = useUI.getState(); if (ui.openProduct) ui.open(null); else ui.setPanel(ui.panel ? null : "settings"); }
+      if (k === "escape" && down) { const ui = useUI.getState(); if (ui.openProduct) ui.open(null); }
     };
     const kd = (e: KeyboardEvent) => keys(e, true), ku = (e: KeyboardEvent) => keys(e, false);
     let dragging = false, lx = 0, ly = 0;
@@ -194,8 +183,8 @@ export default function Scene({ products }: { products: Product[] }) {
         <Stepper products={products} slots={slots} />
         <Controls />
         <Ready />
-        <EffectComposer multisampling={0}>
-          <N8AO aoRadius={1.1} intensity={shadows ? 1.8 : 0.01} distanceFalloff={0.6} halfRes />
+        <EffectComposer multisampling={4}>
+          <N8AO aoRadius={1.1} intensity={shadows ? 1.8 : 0.01} distanceFalloff={0.6} />
           <Bloom mipmapBlur intensity={0.42} luminanceThreshold={1.05} luminanceSmoothing={0.25} />
           <Vignette offset={0.32} darkness={0.42} />
           <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />

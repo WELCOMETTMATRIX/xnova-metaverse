@@ -1,10 +1,11 @@
-import { Suspense, useEffect, useRef } from "react";
+import { Suspense, useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Environment, Lightformer } from "@react-three/drei";
 import { Bloom, EffectComposer, ToneMapping, Vignette } from "@react-three/postprocessing";
 import { ToneMappingMode } from "postprocessing";
 import * as THREE from "three";
-import { useAllProducts } from "@/lib/boutique-store";
+import { fromCatalog } from "@/lib/boutique-types";
+import type { Product as StoreProduct } from "@/lib/product-types";
 import { Layout } from "./Layout";
 import { Player } from "./Player";
 import { Hud } from "./Hud";
@@ -36,18 +37,13 @@ function Lights() {
   );
 }
 
-export default function Boutique() {
+export default function Boutique({ store, error }: { store: StoreProduct[]; error?: string }) {
   const wrap = useRef<HTMLDivElement>(null);
-  const products = useAllProducts();
-  useEffect(() => {
-    document.fonts?.ready.then(() => {
-      // canvas textures use Cinzel; nothing else to do once loaded
-    });
-  }, []);
+  const products = useMemo(() => fromCatalog(store), [store]);
   return (
     <div ref={wrap} className="fixed inset-0 bg-background">
       <Canvas
-        dpr={[1, 1.75]}
+        dpr={[1, 2]}
         camera={{ fov: 62, near: 0.05, far: 120, position: [0, 11, 7] }}
         gl={{ antialias: false, toneMapping: THREE.NoToneMapping, powerPreference: "high-performance" }}
         onCreated={({ gl }) => {
@@ -74,7 +70,7 @@ export default function Boutique() {
           <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
         </EffectComposer>
       </Canvas>
-      <Hud products={products} />
+      <Hud products={products} store={store} {...(error ? { error } : {})} />
     </div>
   );
 }

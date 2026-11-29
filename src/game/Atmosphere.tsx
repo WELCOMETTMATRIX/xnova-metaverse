@@ -39,9 +39,9 @@ export default function Atmosphere({ theme, fogFar = 320, shadowSize = 60, post 
         <Lightformer intensity={0.8} color="#88a4c8" position={[6, 2, 2]} rotation-y={-Math.PI / 2} scale={[20, 2, 1]} />
       </Environment>
       {post && (
-        <EffectComposer multisampling={0}>
-          {high && <N8AO halfRes aoRadius={2.2} intensity={2.4} distanceFalloff={1} quality="performance" />}
-          <SMAA />
+        <EffectComposer multisampling={high ? 4 : 0}>
+          {high && <N8AO aoRadius={2.2} intensity={2.4} distanceFalloff={1} quality="medium" />}
+          {!high && <SMAA />}
           <Bloom intensity={theme === "night" ? 0.9 : 0.45} luminanceThreshold={0.85} luminanceSmoothing={0.2} mipmapBlur />
           <HueSaturation saturation={theme === "night" ? 0.12 : 0.08} />
           <BrightnessContrast contrast={0.08} />

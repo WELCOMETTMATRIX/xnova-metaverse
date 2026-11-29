@@ -61,17 +61,17 @@ function RobotAvatar({ player, hidden = false, tint, npc = false, style = "class
   return <group ref={root}><group scale={RIG_SCALE}><primitive object={rig.root} /></group></group>;
 }
 
-type AvatarProps = { player: Player; hidden?: boolean; tint?: string; npc?: boolean; style?: RobotStyle; character?: Character };
+type AvatarProps = { player: Player; hidden?: boolean; tint?: string; npc?: boolean; style?: RobotStyle; character?: Character; outfit?: boolean };
 
 /** Citizen body: the procedural robot or a cute human, with a transform burst whenever the character changes. */
-export default function Avatar({ character = "robot", ...props }: AvatarProps) {
+export default function Avatar({ character = "robot", outfit, ...props }: AvatarProps) {
   const first = useRef(character);
   const [burst, setBurst] = useState(0);
   useEffect(() => { if (character !== first.current) { first.current = character; setBurst((b) => b + 1); } }, [character]);
   return (
     <>
       <PopIn key={character} player={props.player} animate={burst > 0}>
-        {character === "robot" ? <RobotAvatar {...props} /> : <HumanAvatar {...props} character={character} />}
+        {character === "robot" ? <RobotAvatar {...props} /> : <HumanAvatar {...props} character={character} outfit={outfit ?? !props.npc} />}
       </PopIn>
       {burst > 0 && !props.hidden && <TransformFx key={burst} player={props.player} tint={props.tint} />}
     </>

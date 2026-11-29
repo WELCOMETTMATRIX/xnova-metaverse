@@ -1,22 +1,21 @@
-import { Text, RoundedBox, Html } from "@react-three/drei";
+import { Text, RoundedBox } from "@react-three/drei";
 import { useFrame, type ThreeEvent } from "@react-three/fiber";
 import { useRef } from "react";
 import * as THREE from "three";
 import { footprint, platformOffset, type RoomObject } from "./rooms";
 import NftDisplay from "./NftDisplay";
+import WebviewPanel from "./WebviewPanel";
 import { FEATURED_MODELS } from "./nft-models";
-import { browser } from "./browser-store";
-import { Button } from "@/components/ui/button";
 
 type Props = { obj: RoomObject; collected?: boolean; selected?: boolean; editing?: boolean; onPointerDown?: (e: ThreeEvent<PointerEvent>) => void };
 
-function Body({ obj }: { obj: RoomObject }) {
+function Body({ obj, editing }: { obj: RoomObject; editing?: boolean | undefined }) {
   const { w, h, d, color } = obj;
   switch (obj.type) {
     case "nft":
       return <group position-y={h / 2}><NftDisplay model={obj.model || FEATURED_MODELS[obj.text ?? ""] || ""} title={obj.nftName ?? "3D NFT"} url={obj.text ?? ""} w={w} h={h} d={obj.model ? d : Math.max(d, w)} /></group>;
     case "webview":
-      return <group><mesh position-y={h / 2} castShadow><boxGeometry args={[w, h, d]} /><meshStandardMaterial color={color} roughness={0.25} metalness={0.6} /></mesh><Text position={[0, h * 0.65, d / 2 + 0.02]} fontSize={0.25} maxWidth={w * 0.9} color="#ffffff">{obj.nftName ?? "WEBVIEW"}</Text><Html position={[0, h * 0.3, d / 2 + 0.03]} center><Button size="sm" variant="secondary" onClick={() => { if (obj.text) browser.openTab(obj.text, obj.nftName ?? "Room webview"); }}>Open app ↗</Button></Html></group>;
+      return <WebviewPanel url={obj.text ?? ""} name={obj.nftName} w={w} h={h} d={d} color={color} editing={editing} />;
     case "floor":
       return <mesh position-y={h / 2} receiveShadow castShadow><boxGeometry args={[w, h, d]} /><meshStandardMaterial color={color} roughness={0.55} metalness={0.15} /></mesh>;
     case "wall": case "box":
@@ -80,7 +79,7 @@ export default function RoomObjectMesh({ obj, collected = false, selected = fals
   const hidden = !editing && obj.type === "spawn";
   return (
     <group ref={ref} position={[obj.x, obj.y, obj.z]} rotation-y={obj.rot * (Math.PI / 2)} {...(onPointerDown ? { onPointerDown } : {})} visible={!hidden}>
-      <Body obj={obj} />
+      <Body obj={obj} editing={editing} />
       <GameBody obj={obj} collected={collected} />
       {selected && (
         <mesh position-y={obj.h / 2} rotation-y={-obj.rot * (Math.PI / 2)}>

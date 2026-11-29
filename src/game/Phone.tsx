@@ -316,7 +316,7 @@ function ShopsApp({ close }: { close: () => void }) {
       <button onClick={() => { close(); nav({ to: "/boutique" }); }} className="block w-full overflow-hidden rounded-2xl bg-[linear-gradient(135deg,oklch(0.25_0.02_80),oklch(0.1_0.005_80))] p-4 text-left ring-1 ring-[oklch(0.8_0.1_82/30%)]">
         <p className="text-[10px] font-semibold tracking-widest text-primary">STORE TEMPLATE</p>
         <p className="mt-1 text-base font-bold">Boutique — open your own</p>
-        <p className="text-xs text-white/70">A luxury 3D boutique anyone can use: connect your own Printify shop and your products fill the rooms.</p>
+        <p className="text-xs text-white/70">A luxury 3D boutique template stocked with the live store: Men, Women and Accessories rooms.</p>
       </button>
       <p className="pt-1 text-xs font-semibold text-muted-foreground">POWERED BY</p>
       <PartnerLogos />
