@@ -26,6 +26,7 @@ import PlazaPeople from "./PlazaPeople";
 import { useCitizen } from "./profile-api";
 import { normalizeLook } from "./citizen";
 import { useCharacter } from "./character-store";
+import { useOutfit } from "./outfit-store";
 import { SHOP_DOORS, type ShopId } from "./ShopPortals";
 import { PartnerLogos } from "@/components/brand/PartnerLogos";
 import { featuredNfts } from "./nft.functions";
@@ -42,7 +43,8 @@ export default function CityWorld() {
   const player = useMemo(() => createPlayer(0, 0, 20), []);
   const profile = useCitizen();
   const character = useCharacter();
-  const look = useMemo(() => ({ ...normalizeLook(profile.data), character }), [profile.data, character]);
+  const outfit = useOutfit();
+  const look = useMemo(() => ({ ...normalizeLook(profile.data), character, ...(outfit.top ? { top: outfit.top } : {}), ...(outfit.bottom ? { bottom: outfit.bottom } : {}) }), [profile.data, character, outfit.top, outfit.bottom]);
   const [instance, setInstance] = useState("1");
   const name = profile.data?.display_name ?? (user ? displayName(user) : "Guest citizen");
   const live = useLiveRoom(`plaza-${instance}`, player, name, user?.id ?? null, look);

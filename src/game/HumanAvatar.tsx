@@ -40,7 +40,7 @@ const EMOTE_CLIP: Record<string, string> = { emote: "emote-yes", dance: "emote-y
 const LOOP = new Set(["idle", "walk", "sprint", "emote-yes"]);
 
 /** Cute human citizen driven by the same Player state as the robot, with idle/walk/sprint/jump clips. */
-export default function HumanAvatar({ player, character, hidden = false, npc = false, outfit = !npc }: { player: Player; character: "boy" | "girl"; hidden?: boolean; npc?: boolean; outfit?: boolean; tint?: string; style?: string }) {
+export default function HumanAvatar({ player, character, hidden = false, npc = false, outfit = !npc, clothes }: { player: Player; character: "boy" | "girl"; hidden?: boolean; npc?: boolean; outfit?: boolean; clothes?: { top: string | null; bottom: string | null }; tint?: string; style?: string }) {
   const root = useRef<THREE.Group>(null);
   const { scene, animations } = useGLTF(character === "girl" ? girlModel.url : boyModel.url);
   const model = useMemo(() => {
@@ -58,8 +58,10 @@ export default function HumanAvatar({ player, character, hidden = false, npc = f
     m.scale.setScalar(HEIGHT / Math.max(box.max.y - box.min.y, 0.001));
     return m;
   }, [scene]);
-  const top = useOutfit((o) => (outfit ? o.top : null));
-  const bottom = useOutfit((o) => (outfit ? o.bottom : null));
+  const ownTop = useOutfit((o) => (outfit ? o.top : null));
+  const ownBottom = useOutfit((o) => (outfit ? o.bottom : null));
+  // Remote citizens wear the colours they broadcast; you wear the ones picked on your phone.
+  const top = clothes ? clothes.top : ownTop, bottom = clothes ? clothes.bottom : ownBottom;
   const originals = useMemo(() => {
     const list: { mat: THREE.MeshStandardMaterial; map: THREE.Texture }[] = [];
     model.traverse((o) => {

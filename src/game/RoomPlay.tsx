@@ -19,6 +19,7 @@ import { useSession, displayName } from "./session";
 import { useCitizen } from "./profile-api";
 import { normalizeLook } from "./citizen";
 import { useCharacter } from "./character-store";
+import { useOutfit } from "./outfit-store";
 import Multiplayer, { CitizenCardOverlay, useLiveRoom } from "./Multiplayer";
 
 type Hud = { coins: number; total: number; time: number; deaths: number; won: boolean; lost: boolean };
@@ -33,7 +34,8 @@ export default function RoomPlay({ data, title, topLeft, phone = true, roomId }:
   const { user } = useSession();
   const citizen = useCitizen();
   const character = useCharacter();
-  const look = useMemo(() => ({ ...normalizeLook(citizen.data), character }), [citizen.data, character]);
+  const outfit = useOutfit();
+  const look = useMemo(() => ({ ...normalizeLook(citizen.data), character, ...(outfit.top ? { top: outfit.top } : {}), ...(outfit.bottom ? { bottom: outfit.bottom } : {}) }), [citizen.data, character, outfit.top, outfit.bottom]);
   const game = useMemo(() => createGame(data), [data, run]); // eslint-disable-line react-hooks/exhaustive-deps
   const [hud, setHud] = useState<Hud>({ coins: 0, total: game.coinsTotal, time: 0, deaths: 0, won: false, lost: false });
   const [collected, setCollected] = useState<string[]>([]);
