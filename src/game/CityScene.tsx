@@ -1,4 +1,4 @@
-import { Text, useTexture } from "@react-three/drei";
+import { Text } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
 import { Suspense, useEffect, useMemo, useRef } from "react";
 import Avatar from "./Avatar";
@@ -12,7 +12,6 @@ import RoomObjectMesh from "./RoomObjects";
 import NftDisplay from "./NftDisplay";
 import type { Nft } from "./nft";
 import type { Theme } from "./rooms";
-import asphalt from "@/assets/textures/asphalt.jpg.asset.json";
 
 export const MAX_PORTALS = 12;
 export function portalLayout(n: number) { return Array.from({ length: Math.min(n, MAX_PORTALS) }, (_, i) => { const a = ((i + 0.5) / Math.min(n, MAX_PORTALS)) * Math.PI * 2; return { x: Math.sin(a) * PORTAL_RING, z: Math.cos(a) * PORTAL_RING, a }; }); }
@@ -89,20 +88,26 @@ function Towers({ theme }: { theme: Theme }) {
   );
 }
 
-function createConcreteTexture() {
+function createGroundTexture(
+  baseTone: number,
+  variation: number,
+  initialSeed: number,
+  redOffset = 0,
+  greenOffset = 0,
+) {
   const canvas = document.createElement("canvas");
   canvas.width = 256;
   canvas.height = 256;
   const context = canvas.getContext("2d");
-  if (!context) throw new Error("Could not create the concrete texture canvas.");
+  if (!context) throw new Error("Could not create the ground texture canvas.");
 
   const image = context.createImageData(canvas.width, canvas.height);
-  let seed = 0x6c2afd33;
+  let seed = initialSeed;
   for (let index = 0; index < image.data.length; index += 4) {
     seed = (seed * 1664525 + 1013904223) >>> 0;
-    const tone = 150 + ((seed >>> 24) % 42);
-    image.data[index] = tone + 9;
-    image.data[index + 1] = tone + 6;
+    const tone = baseTone + ((seed >>> 24) % variation);
+    image.data[index] = tone + redOffset;
+    image.data[index + 1] = tone + greenOffset;
     image.data[index + 2] = tone;
     image.data[index + 3] = 255;
   }
@@ -116,8 +121,14 @@ function createConcreteTexture() {
 }
 
 function Ground() {
-  const asphaltMap = useTexture(asphalt.url);
-  const concreteMap = useMemo(createConcreteTexture, []);
+  const concreteMap = useMemo(
+    () => createGroundTexture(150, 42, 0x6c2afd33, 9, 6),
+    [],
+  );
+  const asphaltMap = useMemo(
+    () => createGroundTexture(45, 28, 0x8f6e692a, -2, -1),
+    [],
+  );
   const maps = useMemo(
     () =>
       [concreteMap, asphaltMap].map((source, i) => {
