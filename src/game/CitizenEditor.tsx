@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import Avatar from "./Avatar";
 import CharacterSwitcher from "./CharacterSwitcher";
+import GearPicker from "./GearPicker";
 import { useCharacter } from "./character-store";
 import { useOutfit } from "./outfit-store";
 import { OUTFIT_COLORS } from "@/components/mall/appearance";
@@ -57,6 +58,7 @@ export default function CitizenEditor() {
     {character !== "robot" ? <OutfitPicker /> : <>
     <div className="grid grid-cols-2 gap-2">{(["classic", "nova", "scout", "luxe"] as const).map((s) => <Button key={s} size="sm" variant={style === s ? "default" : "secondary"} onClick={() => setStyle(s)}>{s === "nova" ? "Nova · feminine" : s.charAt(0).toUpperCase() + s.slice(1)}</Button>)}</div>
     <label className="flex items-center justify-between text-xs text-muted-foreground">Robot color<input aria-label="Robot color" type="color" value={color} onChange={(e) => setColor(e.target.value)} className="h-8 w-14 cursor-pointer rounded bg-transparent" /></label></>}
+    <GearPicker />
     <Button className="w-full" disabled={!user || busy || !validUsername(name)} onClick={save}><Save className="size-4" />{busy ? "Saving…" : "Save citizen"}</Button>
   </div>;
 }

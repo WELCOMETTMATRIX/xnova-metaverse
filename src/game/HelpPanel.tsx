@@ -14,7 +14,7 @@ const SPOTS: Spot[] = [
 ];
 
 /** What the help robot NOVA says: tips, quick travel and a surprise jump to a random spot. */
-export default function HelpPanel({ close, teleport, openPhone }: { close: () => void; teleport: (x: number, z: number) => void; openPhone: () => void }) {
+export default function HelpPanel({ close, teleport }: { close: () => void; teleport: (x: number, z: number) => void }) {
   const [tip, setTip] = useState(() => pickTip(-1));
   return <div className="glass pointer-events-auto absolute left-1/2 top-24 w-[min(92vw,380px)] -translate-x-1/2 rounded-2xl p-4">
     <div className="flex items-start justify-between gap-3"><div><p className="font-display text-sm font-bold text-primary">NOVA · city guide</p><p className="mt-1 text-sm">{HELP_TIPS[tip]}</p></div>
@@ -24,7 +24,6 @@ export default function HelpPanel({ close, teleport, openPhone }: { close: () =>
     <div className="mt-3 grid grid-cols-3 gap-1.5">
       <Button size="sm" variant="outline" onClick={() => setTip((t) => pickTip(t))}>Another tip</Button>
       <Button size="sm" variant="outline" onClick={() => { const s = SPOTS[Math.floor(Math.random() * SPOTS.length)]; if (s) { teleport(s.x, s.z); close(); } }}>🎲 Surprise</Button>
-      <Button size="sm" variant="outline" onClick={() => { openPhone(); close(); }}>🎩 Hats</Button>
     </div>
   </div>;
 }

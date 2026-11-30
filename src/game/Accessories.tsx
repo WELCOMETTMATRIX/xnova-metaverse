@@ -18,21 +18,23 @@ const gold = () => new THREE.MeshPhysicalMaterial({ color: "#e8b923", metalness:
 function Hat({ id, color }: { id: HatId; color: string }) {
   const cloth = useMemo(() => new THREE.MeshPhysicalMaterial({ color, roughness: 0.8, sheen: 1, sheenColor: new THREE.Color(color).lerp(new THREE.Color("#fff"), 0.4) }), [color]);
   const metal = useMemo(gold, []);
-  if (id === "cap") return <group><mesh material={cloth} position-y={0.12} scale={[1.06, 0.82, 1.06]} castShadow><sphereGeometry args={[1, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2]} /></mesh>
-    <mesh material={cloth} position={[0, 0.16, 0.95]} rotation-x={0.12} scale={[0.85, 1, 0.7]}><cylinderGeometry args={[0.8, 0.8, 0.06, 32, 1, false, -Math.PI / 2, Math.PI]} /></mesh>
-    <mesh material={cloth} position-y={0.95}><sphereGeometry args={[0.1, 12, 8]} /></mesh></group>;
-  if (id === "beanie") return <group><mesh material={cloth} position-y={0.1} scale={[1.08, 0.95, 1.08]} castShadow><sphereGeometry args={[1, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2]} /></mesh>
-    <mesh material={cloth} position-y={0.14} rotation-x={Math.PI / 2}><torusGeometry args={[1.07, 0.13, 12, 40]} /></mesh>
+  if (id === "cap") return <group><mesh material={cloth} position-y={0.12} scale={[1.06, 0.82, 1.06]} castShadow><sphereGeometry args={[1, 64, 24, 0, Math.PI * 2, 0, Math.PI / 2]} /></mesh>
+    <mesh material={cloth} position={[0, 0.16, 0.95]} rotation-x={0.12} scale={[0.85, 1, 0.7]}><cylinderGeometry args={[0.8, 0.8, 0.06, 48, 1, false, -Math.PI / 2, Math.PI]} /></mesh>
+    <mesh material={cloth} position-y={0.95}><sphereGeometry args={[0.1, 16, 12]} /></mesh>
+    <mesh position-y={0.14} rotation-x={Math.PI / 2}><torusGeometry args={[1.05, 0.035, 8, 72]} /><meshStandardMaterial color="#ffffff" roughness={0.6} /></mesh></group>;
+  if (id === "beanie") return <group><mesh material={cloth} position-y={0.1} scale={[1.08, 0.95, 1.08]} castShadow><sphereGeometry args={[1, 64, 24, 0, Math.PI * 2, 0, Math.PI / 2]} /></mesh>
+    <mesh material={cloth} position-y={0.14} rotation-x={Math.PI / 2}><torusGeometry args={[1.07, 0.13, 20, 72]} /></mesh>
     <mesh material={cloth} position-y={1.1}><icosahedronGeometry args={[0.24, 2]} /></mesh></group>;
   if (id === "tophat") return <group position-y={0.72}><mesh material={cloth} castShadow><cylinderGeometry args={[1.35, 1.35, 0.07, 40]} /></mesh>
     <mesh material={cloth} position-y={0.7} castShadow><cylinderGeometry args={[0.78, 0.72, 1.4, 40]} /></mesh>
     <mesh position-y={0.15}><cylinderGeometry args={[0.735, 0.735, 0.22, 40]} /><meshStandardMaterial color="#b0122b" roughness={0.5} /></mesh></group>;
-  if (id === "cowboy") return <group position-y={0.62}><mesh material={cloth} scale={[1, 0.25, 1]} castShadow><torusGeometry args={[1.25, 0.45, 12, 40]} /></mesh>
+  if (id === "cowboy") return <group position-y={0.62}><mesh material={cloth} scale={[1, 0.25, 1]} castShadow><torusGeometry args={[1.25, 0.45, 20, 72]} /></mesh>
     <mesh material={cloth} rotation-x={Math.PI / 2} position-y={0.02}><circleGeometry args={[1.25, 40]} /></mesh>
-    <mesh material={cloth} position-y={0.45} scale={[0.85, 0.75, 0.95]} castShadow><sphereGeometry args={[1, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2]} /></mesh></group>;
-  if (id === "crown") return <group position-y={0.78}><mesh material={metal} castShadow><cylinderGeometry args={[0.8, 0.78, 0.35, 40, 1, true]} /></mesh>
-    {Array.from({ length: 8 }, (_, i) => { const a = (i / 8) * Math.PI * 2; return <group key={i}><mesh material={metal} position={[Math.sin(a) * 0.79, 0.35, Math.cos(a) * 0.79]}><coneGeometry args={[0.13, 0.38, 8]} /></mesh>
-      <mesh position={[Math.sin(a) * 0.82, 0.02, Math.cos(a) * 0.82]}><octahedronGeometry args={[0.08]} /><meshPhysicalMaterial color={i % 2 ? "#e0115f" : "#1e90ff"} transmission={0.6} roughness={0} emissive={i % 2 ? "#e0115f" : "#1e90ff"} emissiveIntensity={0.4} /></mesh></group>; })}</group>;
+    <mesh material={cloth} position-y={0.45} scale={[0.85, 0.75, 0.95]} castShadow><sphereGeometry args={[1, 64, 24, 0, Math.PI * 2, 0, Math.PI / 2]} /></mesh>
+    <mesh position-y={0.5} rotation-x={Math.PI / 2}><torusGeometry args={[0.86, 0.06, 10, 72]} /><meshStandardMaterial color="#3b2412" roughness={0.5} /></mesh></group>;
+  if (id === "crown") return <group position-y={0.78}><mesh material={metal} castShadow><cylinderGeometry args={[0.7, 0.68, 0.32, 64, 1, true]} /></mesh>
+    {Array.from({ length: 8 }, (_, i) => { const a = (i / 8) * Math.PI * 2; return <group key={i}><mesh material={metal} position={[Math.sin(a) * 0.69, 0.33, Math.cos(a) * 0.69]}><coneGeometry args={[0.11, 0.34, 16]} /></mesh>
+      <mesh position={[Math.sin(a) * 0.72, 0.02, Math.cos(a) * 0.72]}><octahedronGeometry args={[0.08]} /><meshPhysicalMaterial color={i % 2 ? "#e0115f" : "#1e90ff"} transmission={0.6} roughness={0} emissive={i % 2 ? "#e0115f" : "#1e90ff"} emissiveIntensity={0.4} /></mesh></group>; })}</group>;
   if (id === "party") return <group position={[0.2, 0.9, 0]} rotation-z={-0.25}><mesh castShadow position-y={0.55}><coneGeometry args={[0.45, 1.1, 32]} /><meshStandardMaterial color={color} roughness={0.4} /></mesh>
     <mesh position-y={1.12}><icosahedronGeometry args={[0.15, 2]} /><meshStandardMaterial color="#fff" emissive="#ffd84a" emissiveIntensity={0.6} /></mesh></group>;
   if (id === "halo") return <Halo />;

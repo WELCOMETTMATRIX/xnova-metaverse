@@ -67,5 +67,6 @@ use the editor.
 - Plaza shop doors (ShopPortals.tsx) are walk-through (no solids) and use the same E-to-enter Near flow as the Creator Hub.
 - 3D asset pointers must belong to this project; re-upload with lovable-assets when importing code from another project.
 - Character transform is only in the phone's Robot screen (CitizenEditor); no city HUD switcher or hotkey, per user request.
+- Hats/glasses live in the phone Character screen (GearPicker in CitizenEditor); Avatar applies the local outfit store only to your own body or previews, never to NPCs or peers.
 - Museum is third-person with the player's chosen Avatar so games use the citizen's character.
 - Gamepad reads are wrapped in try/catch: embedded previews forbid getGamepads and a throw in useFrame blanks the scene.

@@ -142,7 +142,7 @@ export default function CityWorld() {
           <PartnerLogos compact className="absolute right-5 top-[4.25rem] hidden lg:flex" />
           <EmoteBar player={player} />
           <CitizenCardOverlay />
-          {guide && <HelpPanel close={() => setGuide(false)} teleport={teleport} openPhone={() => phone.openApp("gear")} />}
+          {guide && <HelpPanel close={() => setGuide(false)} teleport={teleport} />}
           <PlazaPeople live={live} instance={instance} setInstance={setInstance} />
           <Browser />
           <Phone onTeleport={teleport} playerPos={() => ({ x: player.x, z: player.z })} />
