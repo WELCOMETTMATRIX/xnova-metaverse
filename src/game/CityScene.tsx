@@ -1,4 +1,4 @@
-import { Text } from "@react-three/drei";
+import { Text, useTexture } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
 import { Suspense, useEffect, useMemo, useRef } from "react";
 import Avatar from "./Avatar";
@@ -12,6 +12,8 @@ import RoomObjectMesh from "./RoomObjects";
 import NftDisplay from "./NftDisplay";
 import type { Nft } from "./nft";
 import type { Theme } from "./rooms";
+import concrete from "@/assets/textures/concrete.jpg.asset.json";
+import asphalt from "@/assets/textures/asphalt.jpg.asset.json";
 
 export const MAX_PORTALS = 12;
 export function portalLayout(n: number) { return Array.from({ length: Math.min(n, MAX_PORTALS) }, (_, i) => { const a = ((i + 0.5) / Math.min(n, MAX_PORTALS)) * Math.PI * 2; return { x: Math.sin(a) * PORTAL_RING, z: Math.cos(a) * PORTAL_RING, a }; }); }
@@ -88,60 +90,9 @@ function Towers({ theme }: { theme: Theme }) {
   );
 }
 
-function createGroundTexture(
-  baseTone: number,
-  variation: number,
-  initialSeed: number,
-  redOffset = 0,
-  greenOffset = 0,
-) {
-  const canvas = document.createElement("canvas");
-  canvas.width = 256;
-  canvas.height = 256;
-  const context = canvas.getContext("2d");
-  if (!context) throw new Error("Could not create the ground texture canvas.");
-
-  const image = context.createImageData(canvas.width, canvas.height);
-  let seed = initialSeed;
-  for (let index = 0; index < image.data.length; index += 4) {
-    seed = (seed * 1664525 + 1013904223) >>> 0;
-    const tone = baseTone + ((seed >>> 24) % variation);
-    image.data[index] = tone + redOffset;
-    image.data[index + 1] = tone + greenOffset;
-    image.data[index + 2] = tone;
-    image.data[index + 3] = 255;
-  }
-  context.putImageData(image, 0, 0);
-
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
-  texture.colorSpace = THREE.SRGBColorSpace;
-  texture.anisotropy = 8;
-  return texture;
-}
-
 function Ground() {
-  const concreteMap = useMemo(
-    () => createGroundTexture(150, 42, 0x6c2afd33, 9, 6),
-    [],
-  );
-  const asphaltMap = useMemo(
-    () => createGroundTexture(45, 28, 0x8f6e692a, -2, -1),
-    [],
-  );
-  const maps = useMemo(
-    () =>
-      [concreteMap, asphaltMap].map((source, i) => {
-        const texture = source.clone();
-        texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
-        texture.repeat.set(i === 0 ? 10 : 120, i === 0 ? 10 : 120);
-        texture.colorSpace = THREE.SRGBColorSpace;
-        texture.anisotropy = 8;
-        texture.needsUpdate = true;
-        return texture;
-      }),
-    [concreteMap, asphaltMap],
-  );
+  const [c, a] = useTexture([concrete.url, asphalt.url]);
+  const maps = useMemo(() => [c, a].map((m, i) => { const t = m!.clone(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(i === 0 ? 10 : 120, i === 0 ? 10 : 120); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.needsUpdate = true; return t; }), [c, a]);
   const walks = useRef<THREE.InstancedMesh>(null);
   const blocks = useMemo(() => { const o: { x: number; z: number }[] = []; for (let bx = -5; bx <= 4; bx++) for (let bz = -5; bz <= 4; bz++) { const x = bx * BLOCK + BLOCK / 2, z = bz * BLOCK + BLOCK / 2; if (Math.hypot(x, z) < 52) continue; o.push({ x, z }); } return o; }, []);
   useEffect(() => { const m = new THREE.Matrix4(); blocks.forEach((b, i) => { m.compose(new THREE.Vector3(b.x, 0.1, b.z), new THREE.Quaternion(), new THREE.Vector3(BLOCK - 10, 0.2, BLOCK - 10)); walks.current?.setMatrixAt(i, m); }); if (walks.current) { walks.current.instanceMatrix.needsUpdate = true; walks.current.computeBoundingSphere(); } }, [blocks]);

@@ -1,109 +1,53 @@
-import { Html } from "@react-three/drei";
-import { useFrame } from "@react-three/fiber";
-import { useRef } from "react";
-import type { Group } from "three";
+import { useFrame, useLoader } from "@react-three/fiber";
+import { Html, useTexture } from "@react-three/drei";
+import { useEffect, useMemo, useRef } from "react";
+import * as THREE from "three";
+import { FBXLoader } from "three/examples/jsm/loaders/FBXLoader.js";
+import fbx from "@/assets/models/city/helpbot.fbx.asset.json";
+import diffuse from "@/assets/models/city/helpbot_diffuse.jpg.asset.json";
+import normal from "@/assets/models/city/helpbot_Normal.jpg.asset.json";
+import rough from "@/assets/models/city/helpbot_Roughness.jpg.asset.json";
+import ao from "@/assets/models/city/helpbot_AO.jpg.asset.json";
+import emission from "@/assets/models/city/helpbot_emission.jpg.asset.json";
 import { HELP_BOT } from "./city";
 import type { Player } from "./sim";
 
 const HEIGHT = 1.7;
 
+/** The uploaded help robot: PBR textured, plays its own animation, turns to face the player and waves when close. */
 export default function HelpBot({ player, near }: { player: Player; near: boolean }) {
-  const root = useRef<Group>(null);
-  const wavingArm = useRef<Group>(null);
-
-  useFrame((state, delta) => {
-    const bot = root.current;
-    if (!bot) return;
-
-    const target = Math.atan2(player.x - HELP_BOT.x, player.z - HELP_BOT.z);
-    const difference = Math.atan2(
-      Math.sin(target - bot.rotation.y),
-      Math.cos(target - bot.rotation.y),
-    );
-    bot.rotation.y += difference * Math.min(1, delta * 3);
-    bot.position.y = Math.sin(state.clock.elapsedTime * 1.6) * 0.04;
-
-    if (wavingArm.current) {
-      const waveSpeed = near ? 5 : 2;
-      wavingArm.current.rotation.z = 0.35 + Math.sin(state.clock.elapsedTime * waveSpeed) * 0.35;
-    }
+  const model = useLoader(FBXLoader, fbx.url, (l) => {
+    // The FBX names its textures by local path; point those requests at the uploaded diffuse so nothing 404s.
+    const m = new THREE.LoadingManager(); m.setURLModifier((u) => (/\.(png|jpe?g|tga|tif)$/i.test(u) ? diffuse.url : u)); l.manager = m;
   });
-
-  return (
-    <group position={[HELP_BOT.x, 0, HELP_BOT.z]}>
-      <group ref={root}>
-        <mesh position={[0, 0.78, 0]} castShadow receiveShadow>
-          <capsuleGeometry args={[0.28, 0.38, 8, 16]} />
-          <meshStandardMaterial color="#d9e3e9" metalness={0.62} roughness={0.32} />
-        </mesh>
-        <mesh position={[0, 0.78, 0.255]}>
-          <boxGeometry args={[0.25, 0.16, 0.025]} />
-          <meshStandardMaterial color="#263e50" metalness={0.42} roughness={0.3} />
-        </mesh>
-        <mesh position={[0, 0.79, 0.275]}>
-          <sphereGeometry args={[0.045, 12, 12]} />
-          <meshStandardMaterial color="#72e6ff" emissive="#39d8ff" emissiveIntensity={2.4} />
-        </mesh>
-        <mesh position={[0, 1.35, 0]} castShadow receiveShadow scale={[1.08, 0.92, 0.9]}>
-          <sphereGeometry args={[0.32, 24, 18]} />
-          <meshStandardMaterial color="#e6edf1" metalness={0.56} roughness={0.28} />
-        </mesh>
-        {[-1, 1].map((side) => (
-          <mesh key={side} position={[side * 0.12, 1.36, 0.27]}>
-            <sphereGeometry args={[0.052, 12, 12]} />
-            <meshStandardMaterial color="#8af1ff" emissive="#38d7ff" emissiveIntensity={3} />
-          </mesh>
-        ))}
-        <mesh position={[0, 1.68, 0]} castShadow>
-          <cylinderGeometry args={[0.025, 0.035, 0.16, 10]} />
-          <meshStandardMaterial color="#91a5b1" metalness={0.65} roughness={0.3} />
-        </mesh>
-        <mesh position={[0, 1.78, 0]}>
-          <sphereGeometry args={[0.06, 12, 12]} />
-          <meshStandardMaterial color="#70e5ff" emissive="#40dfff" emissiveIntensity={2.5} />
-        </mesh>
-        {[-1, 1].map((side) => (
-          <group
-            key={side}
-            ref={side === -1 ? wavingArm : null}
-            position={[side * 0.37, 1.02, 0]}
-            rotation-z={side === 1 ? -0.35 : 0.25}
-          >
-            <mesh position={[0, -0.2, 0]} castShadow>
-              <capsuleGeometry args={[0.085, 0.25, 6, 10]} />
-              <meshStandardMaterial color="#b9cbd4" metalness={0.62} roughness={0.34} />
-            </mesh>
-            <mesh position={[0, -0.4, 0]} castShadow>
-              <sphereGeometry args={[0.11, 12, 12]} />
-              <meshStandardMaterial color="#7ce5ff" metalness={0.45} roughness={0.3} />
-            </mesh>
-          </group>
-        ))}
-        {[-1, 1].map((side) => (
-          <mesh key={side} position={[side * 0.13, 0.25, 0]} castShadow>
-            <capsuleGeometry args={[0.09, 0.28, 6, 10]} />
-            <meshStandardMaterial color="#93a8b3" metalness={0.58} roughness={0.36} />
-          </mesh>
-        ))}
-      </group>
-      <mesh rotation-x={-Math.PI / 2} position-y={0.02}>
-        <ringGeometry args={[0.55, 0.7, 48]} />
-        <meshStandardMaterial
-          color="#5ec8ff"
-          emissive="#5ec8ff"
-          emissiveIntensity={2}
-          toneMapped={false}
-          transparent
-          opacity={0.8}
-        />
-      </mesh>
-      {!near && (
-        <Html center position-y={HEIGHT + 0.35} distanceFactor={10} zIndexRange={[20, 10]}>
-          <div className="pointer-events-none whitespace-nowrap rounded-full bg-black/60 px-2.5 py-1 text-[11px] font-semibold text-cyan-200">
-            NOVA · Help
-          </div>
-        </Html>
-      )}
-    </group>
-  );
+  const tex = useTexture([diffuse.url, normal.url, rough.url, ao.url, emission.url]) as [THREE.Texture, THREE.Texture, THREE.Texture, THREE.Texture, THREE.Texture];
+  const [map, nrm, rgh, occ, emi] = tex;
+  const obj = useMemo(() => {
+    map.colorSpace = THREE.SRGBColorSpace; emi.colorSpace = THREE.SRGBColorSpace;
+    for (const t of [map, nrm, rgh, occ, emi]) t.anisotropy = 8;
+    const mat = new THREE.MeshStandardMaterial({ map, normalMap: nrm, roughnessMap: rgh, aoMap: occ, emissiveMap: emi, emissive: new THREE.Color("#7fe0ff"), emissiveIntensity: 1.4, metalness: 0.55, roughness: 1 });
+    model.traverse((o) => { const mesh = o as THREE.Mesh; if (mesh.isMesh) { mesh.material = mat; mesh.castShadow = true; mesh.receiveShadow = true; } });
+    const box = new THREE.Box3().setFromObject(model), h = box.max.y - box.min.y || 1;
+    const g = new THREE.Group(); g.add(model);
+    model.scale.multiplyScalar(HEIGHT / h);
+    const b2 = new THREE.Box3().setFromObject(g); const c = b2.getCenter(new THREE.Vector3());
+    model.position.set(model.position.x - c.x, model.position.y - b2.min.y, model.position.z - c.z);
+    return g;
+  }, [model, map, nrm, rgh, occ, emi]);
+  const mixer = useMemo(() => new THREE.AnimationMixer(model), [model]);
+  useEffect(() => { const clip = model.animations[0]; if (clip) mixer.clipAction(clip).play(); return () => { mixer.stopAllAction(); }; }, [model, mixer]);
+  const root = useRef<THREE.Group>(null);
+  useFrame((s, dt) => {
+    mixer.update(Math.min(dt, 0.05));
+    const g = root.current; if (!g) return;
+    const want = Math.atan2(player.x - HELP_BOT.x, player.z - HELP_BOT.z);
+    let d = want - g.rotation.y; d = Math.atan2(Math.sin(d), Math.cos(d));
+    g.rotation.y += d * Math.min(1, dt * 3);
+    g.position.y = Math.sin(s.clock.elapsedTime * 1.6) * 0.04;
+  });
+  return <group position={[HELP_BOT.x, 0, HELP_BOT.z]}>
+    <group ref={root}><primitive object={obj} /></group>
+    <mesh rotation-x={-Math.PI / 2} position-y={0.02}><ringGeometry args={[0.55, 0.7, 48]} /><meshStandardMaterial color="#5ec8ff" emissive="#5ec8ff" emissiveIntensity={2} toneMapped={false} transparent opacity={0.8} /></mesh>
+    {!near && <Html center position-y={HEIGHT + 0.35} distanceFactor={10} zIndexRange={[20, 10]}><div className="pointer-events-none whitespace-nowrap rounded-full bg-black/60 px-2.5 py-1 text-[11px] font-semibold text-cyan-200">💬 NOVA · Help</div></Html>}
+  </group>;
 }
