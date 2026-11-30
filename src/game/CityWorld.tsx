@@ -17,7 +17,7 @@ import { CITY_HALF, CITY_SOLIDS, DISTRICTS, HELP_BOT } from "./city";
 import CityCars from "./CityCars";
 import HelpBot from "./HelpBot";
 import HelpPanel from "./HelpPanel";
-import { phone } from "./phone-store";
+import { usePhone } from "./phone-store";
 import { listPublished } from "./rooms-api";
 import { input } from "./input";
 import { sfx } from "./sfx";
@@ -45,6 +45,7 @@ export default function CityWorld() {
   const nav = useNavigate();
   const { user } = useSession();
   const player = useMemo(() => createPlayer(0, 0, 14), []);
+  const phoneOpen = usePhone();
   const profile = useCitizen();
   const character = useCharacter();
   const outfit = useOutfit();
@@ -68,6 +69,11 @@ export default function CityWorld() {
   roomsRef.current = rooms;
 
   useEffect(() => { input.yaw = 0; input.enabled = true; }, []);
+  useEffect(() => {
+    input.enabled = !phoneOpen;
+    if (phoneOpen) { input.keys.clear(); input.joy.x = 0; input.joy.y = 0; input.jump = false; }
+    return () => { input.enabled = true; };
+  }, [phoneOpen]);
   useEffect(() => {
     if (!import.meta.env.DEV) return;
     const w = window as unknown as { __game?: unknown };
@@ -118,6 +124,7 @@ export default function CityWorld() {
 
   return (
     <Viewport
+      paused={phoneOpen}
       overlay={
         <>
           <div className="absolute left-5 top-5 flex items-center gap-3">

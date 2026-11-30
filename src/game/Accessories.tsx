@@ -1,16 +1,19 @@
-import { createPortal, useFrame } from "@react-three/fiber";
-import { useMemo, useRef, useState } from "react";
+import { useFrame } from "@react-three/fiber";
+import { useMemo, useRef } from "react";
 import * as THREE from "three";
 import type { Character } from "./citizen";
+import type { Player } from "./sim";
+import { input } from "./input";
 import type { GlassesId, HatId } from "./accessories";
 
 export type Gear = { hat: HatId; glasses: GlassesId; hatColor: string };
 
-// Head bone space → "unit head" (radius 1, top y=1, face at z=1) for each body.
-const HEAD_FIT: Record<Character, { p: [number, number, number]; s: [number, number, number] }> = {
-  boy: { p: [0, 0.12, 0.035], s: [0.227, 0.2, 0.195] },
-  girl: { p: [0, 0.12, 0.035], s: [0.227, 0.2, 0.195] },
-  robot: { p: [0, 0.1, 0], s: [0.77, 0.49, 0.77] },
+// Citizen-body space → "unit head" (radius 1, top y=1, face at z=1).
+// Absolute proportions avoid the GLB's skinned head bone hiding attached meshes.
+const GEAR_FIT: Record<Character, { hatY: number; glassesY: number; z: number; s: number }> = {
+  boy: { hatY: 1.14, glassesY: 1.01, z: 0.025, s: 0.28 },
+  girl: { hatY: 1.14, glassesY: 1.01, z: 0.025, s: 0.28 },
+  robot: { hatY: 1.62, glassesY: 1.4, z: 0.02, s: 0.34 },
 };
 
 const gold = () => new THREE.MeshPhysicalMaterial({ color: "#e8b923", metalness: 1, roughness: 0.22, clearcoat: 0.6 });
@@ -66,16 +69,19 @@ function Glasses({ id }: { id: GlassesId }) {
 
 const heart = (() => { const s = new THREE.Shape(); s.moveTo(0, -0.3); s.bezierCurveTo(0.9, 0.4, 0.4, 1.1, 0, 0.6); s.bezierCurveTo(-0.4, 1.1, -0.9, 0.4, 0, -0.3); return s; })();
 
-/** Finds the body's "head" node each time the body changes and renders the gear inside it, so it follows every animation. */
-export default function HeadGear({ body, character, gear }: { body: React.RefObject<THREE.Group | null>; character: Character; gear: Gear }) {
-  const [head, setHead] = useState<THREE.Object3D | null>(null);
+/** Body-following gear: stable on both the procedural robot and skinned human GLBs. */
+export default function HeadGear({ player, character, gear, hidden = false, npc = false }: { player: Player; character: Character; gear: Gear; hidden?: boolean; npc?: boolean }) {
+  const root = useRef<THREE.Group>(null);
   useFrame(() => {
-    const root = body.current; if (!root) return;
-    let ok = false;
-    if (head) for (let p: THREE.Object3D | null = head; p; p = p.parent) if (p === root) { ok = true; break; }
-    if (!ok) { const h = root.getObjectByName("head") ?? null; if (h !== head) setHead(h); }
+    const g = root.current; if (!g) return;
+    g.position.set(player.x, player.y, player.z);
+    g.rotation.y = player.heading;
+    g.visible = !hidden && (npc || !input.first);
   });
-  if (!head || (gear.hat === "none" && gear.glasses === "none")) return null;
-  const fit = HEAD_FIT[character];
-  return createPortal(<group position={fit.p} scale={fit.s}><Hat id={gear.hat} color={gear.hatColor} /><Glasses id={gear.glasses} /></group>, head);
+  if (gear.hat === "none" && gear.glasses === "none") return null;
+  const fit = GEAR_FIT[character];
+  return <group ref={root} position={[player.x, player.y, player.z]} rotation-y={player.heading}>
+    <group position={[0, fit.hatY, fit.z]} scale={fit.s}><Hat id={gear.hat} color={gear.hatColor} /></group>
+    <group position={[0, fit.glassesY, fit.z]} scale={fit.s}><Glasses id={gear.glasses} /></group>
+  </group>;
 }

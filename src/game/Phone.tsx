@@ -2,7 +2,10 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { ChevronLeft, ChevronRight, Home as HomeIcon, X, Battery, Signal, Wifi, Play, Pencil, Trash2, Eye, EyeOff, Plus, LogOut, Gamepad2, DoorOpen } from "lucide-react";
-import { APPS, ABOUT } from "./apps";
+import { APPS, ABOUT, appUrl, type XApp } from "./apps";
+import AppHostSwitch from "./AppHostSwitch";
+import { useAppHost } from "./app-host";
+import { toast } from "sonner";
 import Messages from "./Messages";
 import { browser } from "./browser-store";
 import { input } from "./input";
@@ -116,17 +119,33 @@ function AppIcon({ icon, label, hue, onClick }: { icon: string; label: string; h
   );
 }
 
+function useOpenApp(launch: (u: string, n: string) => void, go: (s: Screen) => void) {
+  const host = useAppHost((s) => s.host);
+  return (app: XApp) => {
+    // The Lovable Memexcorp icon opens its built-in directory; Vercel opens Comicverse.
+    if (app.name === "Memexcorp" && host === "lovable") { go("memexcorp"); return; }
+    const url = appUrl(app, host);
+    if (!url) {
+      toast.error(`${app.name} is not deployed on ${host === "vercel" ? "Vercel" : "Lovable"} yet.`);
+      return;
+    }
+    launch(url, app.name);
+  };
+}
+
 function Home({ go, launch }: { go: (s: Screen) => void; launch: (u: string, n: string) => void }) {
   const { user } = useSession();
   const citizen = useCitizen();
   const [page, setPage] = useState(0);
   const [touch, setTouch] = useState(0);
-  const entries = [...CORE.map((a) => ({ ...a, action: () => go(a.id) })), ...APPS.map((a) => ({ id: a.name, label: a.name, icon: a.icon, hue: a.hue, action: () => a.name === "Memexcorp" ? go("memexcorp") : launch(a.url, a.name) }))];
+  const openApp = useOpenApp(launch, go);
+  const entries = [...CORE.map((a) => ({ ...a, action: () => go(a.id) })), ...APPS.map((a) => ({ id: a.name, label: a.name, icon: a.icon, hue: a.hue, action: () => openApp(a) }))];
   const pages = Math.ceil(entries.length / 12);
   return (
     <div>
       <p className="font-display text-4xl font-semibold"><Clock /></p>
-      <p className="mb-5 text-xs text-muted-foreground">{citizen.data?.display_name ?? displayName(user)}</p>
+      <p className="mb-3 text-xs text-muted-foreground">{citizen.data?.display_name ?? displayName(user)}</p>
+      <div className="mb-3"><AppHostSwitch /></div>
       <div className="grid min-h-[300px] grid-cols-4 gap-x-2 gap-y-4" onTouchStart={(e) => setTouch(e.touches[0]?.clientX ?? 0)} onTouchEnd={(e) => { const d = (e.changedTouches[0]?.clientX ?? touch) - touch; if (Math.abs(d) > 40) setPage((p) => Math.max(0, Math.min(pages - 1, p + (d < 0 ? 1 : -1)))); }}>
         {entries.slice(page * 12, page * 12 + 12).map((a) => <AppIcon key={a.id} icon={a.icon} label={a.label} hue={a.hue} onClick={a.action} />)}
       </div>
@@ -136,16 +155,22 @@ function Home({ go, launch }: { go: (s: Screen) => void; launch: (u: string, n: 
 }
 
 function Links({ launch, go }: { launch: (u: string, n: string) => void; go: (s: Screen) => void }) {
+  const host = useAppHost((s) => s.host);
+  const openApp = useOpenApp(launch, go);
   return (
     <div>
       <h3 className="mb-3 text-lg font-semibold">XNOVA Apps</h3>
+      <div className="mb-3"><AppHostSwitch /></div>
       <div className="space-y-2">
-        {APPS.map((a) => (
-          <button key={a.name} onClick={() => a.name === "Memexcorp" ? go("memexcorp") : launch(a.url, a.name)} className="flex w-full items-center gap-3 rounded-xl bg-white/5 p-2 text-left hover:bg-white/10">
-            <span className="app-icon grid size-10 shrink-0 place-items-center rounded-xl text-lg" style={iconBg(a.hue)}>{a.icon}</span>
-            <span className="min-w-0"><span className="block truncate text-sm font-semibold">{a.name}</span><span className="block truncate text-[11px] text-white/60">{a.desc}</span></span>
-          </button>
-        ))}
+        {APPS.map((a) => {
+          const available = appUrl(a, host) !== null || (a.name === "Memexcorp" && host === "lovable");
+          return (
+            <button key={a.name} onClick={() => openApp(a)} className="flex w-full items-center gap-3 rounded-xl bg-white/5 p-2 text-left hover:bg-white/10">
+              <span className="app-icon grid size-10 shrink-0 place-items-center rounded-xl text-lg" style={iconBg(a.hue)}>{a.icon}</span>
+              <span className="min-w-0"><span className="block truncate text-sm font-semibold">{a.name}</span><span className="block truncate text-[11px] text-white/60">{a.desc}</span><span className={`mt-0.5 block text-[10px] ${available ? "text-primary" : "text-muted-foreground"}`}>{available ? `Open ${host === "vercel" ? "Vercel" : "Lovable"} version` : `Not on ${host === "vercel" ? "Vercel" : "Lovable"} yet`}</span></span>
+            </button>
+          );
+        })}
       </div>
     </div>
   );
@@ -255,7 +280,7 @@ function Profile({ close }: { close: () => void }) {
     <div className="text-center">
       <CitizenEditor />
       <p className="text-xs text-white/60">{user.email}</p>
-      <button onClick={async () => { await qc.cancelQueries(); qc.clear(); await supabase.auth.signOut(); close(); }} className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-white/10 py-2.5 text-sm"><LogOut className="size-4" /> Sign out</button>
+      <button onClick={async () => { await qc.cancelQueries(); qc.clear(); await supabase.auth.signOut(); close(); await nav({ to: "/auth", replace: true }); }} className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-white/10 py-2.5 text-sm"><LogOut className="size-4" /> Sign out</button>
     </div>
   );
 }

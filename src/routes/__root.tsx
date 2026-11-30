@@ -126,7 +126,12 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const router = useRouter();
-  const onAuth = useCallback(() => { router.invalidate(); queryClient.invalidateQueries(); }, [router, queryClient]);
+  const onAuth = useCallback((event: "SIGNED_IN" | "SIGNED_OUT" | "USER_UPDATED") => {
+    void router.invalidate();
+    // Never refetch protected queries against a session that was just cleared.
+    if (event === "SIGNED_OUT") queryClient.clear();
+    else queryClient.invalidateQueries();
+  }, [router, queryClient]);
 
   return (
     <QueryClientProvider client={queryClient}>

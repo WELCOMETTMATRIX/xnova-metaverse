@@ -1,11 +1,12 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { LovableMark } from "@lovable.dev/cloud-auth-js/react";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { useSession } from "@/game/session";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({ meta: [{ title: "Sign in | XNOVA City" }, { name: "description", content: "Sign in to build, save and post rooms in XNOVA City." }, { property: "og:title", content: "Sign in | XNOVA City" }, { property: "og:description", content: "Sign in to build, save and post rooms." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
@@ -20,8 +21,13 @@ function AuthPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
+  const { user, ready } = useSession();
+  useEffect(() => {
+    if (ready && user) void nav({ to: "/", replace: true });
+  }, [ready, user, nav]);
   const submit = async (e: React.FormEvent) => {
-    e.preventDefault(); setBusy(true);
+    e.preventDefault(); setBusy(true); setFormError(null);
     try {
       if (mode === "up") {
         const { data, error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: window.location.origin } });
@@ -32,19 +38,27 @@ function AuthPage() {
         if (error) throw error;
       }
       nav({ to: "/" });
-    } catch (err) { toast.error(err instanceof Error ? err.message : "Sign-in failed"); } finally { setBusy(false); }
+    } catch (err) {
+      const message = err instanceof Error ? err.message : "Sign-in failed";
+      setFormError(message);
+      toast.error(message);
+    } finally { setBusy(false); }
   };
   const social = async (p: "google" | "lovable") => {
     setBusy(true);
+    setFormError(null);
     try {
-      const r = await lovable.auth.signInWithOAuth(p, { redirect_uri: window.location.origin });
+      const r = await lovable.auth.signInWithOAuth(p, { redirect_uri: `${window.location.origin}/auth/callback` });
       if (r.error) throw r.error;
       if (r.redirected) return;
       const { data, error } = await supabase.auth.getUser();
       if (error || !data.user) throw error ?? new Error("Sign-in did not complete. Please try again.");
-      await nav({ to: "/" });
-    } catch (e) { toast.error(e instanceof Error ? e.message : "Sign-in failed. Please try again."); }
-    finally { setBusy(false); }
+      await nav({ to: "/", replace: true });
+    } catch (e) {
+      const message = e instanceof Error ? e.message : "Sign-in failed. Please try again.";
+      setFormError(message);
+      toast.error(message);
+    } finally { setBusy(false); }
   };
   return (
     <div className="grid min-h-screen place-items-center bg-[radial-gradient(80%_60%_at_50%_0%,oklch(0.38_0.1_50),oklch(0.16_0.015_260))] p-6">
@@ -56,6 +70,7 @@ function AuthPage() {
           <Button type="button" disabled={busy} variant="outline" onClick={() => social("google")} className="h-10 w-full"><G /> Continue with Google</Button>
           <Button type="button" disabled={busy} variant="outline" className="h-10 w-full" onClick={() => social("lovable")}><LovableMark /> Continue with Lovable</Button>
         </div>
+        {formError && <p role="alert" className="mt-3 rounded-lg border border-destructive/40 bg-destructive/10 p-3 text-xs text-destructive">{formError}</p>}
         <div className="my-5 flex items-center gap-3 text-xs text-muted-foreground"><span className="h-px flex-1 bg-border" />or<span className="h-px flex-1 bg-border" /></div>
         <form onSubmit={submit} className="space-y-3">
           <Input type="email" required placeholder="Email" aria-label="Email" value={email} onChange={(e) => setEmail(e.target.value)} />

@@ -14,6 +14,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BoutiqueRouteImport } from './routes/boutique'
 import { Route as MallRouteImport } from './routes/mall'
 import { Route as MuseumRouteImport } from './routes/museum'
+import { Route as AuthCallbackRouteImport } from './routes/auth.callback'
 import { Route as CreateIndexRouteImport } from './routes/create/index'
 import { Route as CreateIdRouteImport } from './routes/create/$id'
 import { Route as RoomIdRouteImport } from './routes/room/$id'
@@ -43,6 +44,11 @@ const MuseumRoute = MuseumRouteImport.update({
   path: '/museum',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthCallbackRoute = AuthCallbackRouteImport.update({
+  id: '/callback',
+  path: '/callback',
+  getParentRoute: () => AuthRoute,
+} as any)
 const CreateIndexRoute = CreateIndexRouteImport.update({
   id: '/create/',
   path: '/create/',
@@ -61,20 +67,22 @@ const RoomIdRoute = RoomIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/auth': typeof AuthRoute
+  '/auth': typeof AuthRouteWithChildren
   '/boutique': typeof BoutiqueRoute
   '/mall': typeof MallRoute
   '/museum': typeof MuseumRoute
+  '/auth/callback': typeof AuthCallbackRoute
   '/create/$id': typeof CreateIdRoute
   '/room/$id': typeof RoomIdRoute
   '/create/': typeof CreateIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/auth': typeof AuthRoute
+  '/auth': typeof AuthRouteWithChildren
   '/boutique': typeof BoutiqueRoute
   '/mall': typeof MallRoute
   '/museum': typeof MuseumRoute
+  '/auth/callback': typeof AuthCallbackRoute
   '/create/$id': typeof CreateIdRoute
   '/room/$id': typeof RoomIdRoute
   '/create': typeof CreateIndexRoute
@@ -82,10 +90,11 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/auth': typeof AuthRoute
+  '/auth': typeof AuthRouteWithChildren
   '/boutique': typeof BoutiqueRoute
   '/mall': typeof MallRoute
   '/museum': typeof MuseumRoute
+  '/auth/callback': typeof AuthCallbackRoute
   '/create/$id': typeof CreateIdRoute
   '/room/$id': typeof RoomIdRoute
   '/create/': typeof CreateIndexRoute
@@ -98,6 +107,7 @@ export interface FileRouteTypes {
     | '/boutique'
     | '/mall'
     | '/museum'
+    | '/auth/callback'
     | '/create/$id'
     | '/room/$id'
     | '/create/'
@@ -108,6 +118,7 @@ export interface FileRouteTypes {
     | '/boutique'
     | '/mall'
     | '/museum'
+    | '/auth/callback'
     | '/create/$id'
     | '/room/$id'
     | '/create'
@@ -118,6 +129,7 @@ export interface FileRouteTypes {
     | '/boutique'
     | '/mall'
     | '/museum'
+    | '/auth/callback'
     | '/create/$id'
     | '/room/$id'
     | '/create/'
@@ -125,7 +137,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AuthRoute: typeof AuthRoute
+  AuthRoute: typeof AuthRouteWithChildren
   BoutiqueRoute: typeof BoutiqueRoute
   MallRoute: typeof MallRoute
   MuseumRoute: typeof MuseumRoute
@@ -171,6 +183,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MuseumRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/auth/callback': {
+      id: '/auth/callback'
+      path: '/callback'
+      fullPath: '/auth/callback'
+      preLoaderRoute: typeof AuthCallbackRouteImport
+      parentRoute: typeof AuthRoute
+    }
     '/create/': {
       id: '/create/'
       path: '/create'
@@ -195,9 +214,19 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AuthRouteChildren {
+  AuthCallbackRoute: typeof AuthCallbackRoute
+}
+
+const AuthRouteChildren: AuthRouteChildren = {
+  AuthCallbackRoute: AuthCallbackRoute,
+}
+
+const AuthRouteWithChildren = AuthRoute._addFileChildren(AuthRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AuthRoute: AuthRoute,
+  AuthRoute: AuthRouteWithChildren,
   BoutiqueRoute: BoutiqueRoute,
   MallRoute: MallRoute,
   MuseumRoute: MuseumRoute,

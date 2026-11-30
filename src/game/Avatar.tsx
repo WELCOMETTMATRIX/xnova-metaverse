@@ -71,15 +71,14 @@ export default function Avatar({ character = "boy", outfit, clothes, ...props }:
   const [burst, setBurst] = useState(0);
   useEffect(() => { if (character !== first.current) { first.current = character; setBurst((b) => b + 1); } }, [character]);
   const own = useOutfit();
-  const body = useRef<THREE.Group>(null);
   const mine = !props.npc || (outfit === true && !clothes);
   const gear: Gear = clothes?.hat ? { hat: clothes.hat, glasses: clothes.glasses ?? "none", hatColor: clothes.hatColor ?? "#1f2430" } : mine ? { hat: own.hat, glasses: own.glasses, hatColor: own.hatColor } : { hat: "none", glasses: clothes?.glasses ?? "none", hatColor: "#1f2430" };
   return (
     <>
-      <group ref={body}><PopIn key={character} player={props.player} animate={burst > 0}>
+      <group><PopIn key={character} player={props.player} animate={burst > 0}>
         {character === "robot" ? <RobotAvatar {...props} /> : <HumanAvatar {...props} character={character} outfit={outfit ?? !props.npc} {...(clothes ? { clothes } : {})} />}
       </PopIn></group>
-      <HeadGear body={body} character={character} gear={gear} />
+      <HeadGear player={props.player} character={character} gear={gear} hidden={props.hidden ?? false} npc={props.npc ?? false} />
       {burst > 0 && !props.hidden && <TransformFx key={burst} player={props.player} tint={props.tint} />}
     </>
   );
