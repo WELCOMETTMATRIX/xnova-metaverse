@@ -44,7 +44,7 @@ const THEMES: Theme[] = ["dusk", "night", "noon"];
 export default function CityWorld() {
   const nav = useNavigate();
   const { user } = useSession();
-  const player = useMemo(() => createPlayer(0, 0, 20), []);
+  const player = useMemo(() => createPlayer(0, 0, 14), []);
   const profile = useCitizen();
   const character = useCharacter();
   const outfit = useOutfit();

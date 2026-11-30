@@ -1,4 +1,4 @@
-import { Suspense, useMemo, useState } from "react";
+import { Suspense, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Shuffle } from "lucide-react";
 import * as THREE from "three";
@@ -14,9 +14,9 @@ import { normalizeLook } from "./citizen";
 import { sfx } from "./sfx";
 
 function Turntable({ children }: { children: React.ReactNode }) {
-  const g = useMemo(() => new THREE.Group(), []);
-  useFrame((_, dt) => { g.rotation.y += dt * 0.6; });
-  return <primitive object={g}>{children}</primitive>;
+  const g = useRef<THREE.Group>(null);
+  useFrame((_, dt) => { if (g.current) g.current.rotation.y += dt * 0.6; });
+  return <group ref={g}>{children}</group>;
 }
 
 /** Phone app: try on hats and glasses. Worn everywhere and seen by other players. */
@@ -38,8 +38,8 @@ export default function GearApp() {
   return <div className="space-y-3">
     <h3 className="text-lg font-semibold">Hats &amp; glasses</h3>
     <div className="relative h-48 overflow-hidden rounded-xl bg-[radial-gradient(circle_at_50%_30%,oklch(0.35_0.06_260),oklch(0.14_0.02_260))]">
-      <Canvas dpr={[1, 2]} camera={{ position: [0, 1.25, 2.6], fov: 36 }}><ambientLight intensity={1.4} /><directionalLight position={[2, 4, 3]} intensity={3} /><pointLight position={[-2, 2, -2]} intensity={8} color="#7fb6ff" />
-        <Suspense fallback={null}><group position={[0, -0.75, 0]}><Turntable><Avatar character={character} player={player} npc outfit tint={look.robot_color} style={look.robot_style} clothes={{ top: o.top, bottom: o.bottom, hat: o.hat, glasses: o.glasses, hatColor: o.hatColor }} /></Turntable></group></Suspense></Canvas>
+      <Canvas dpr={[1, 2]} camera={{ position: [0, 0.1, 2.8], fov: 34 }}><ambientLight intensity={1.4} /><directionalLight position={[2, 4, 3]} intensity={3} /><pointLight position={[-2, 2, -2]} intensity={8} color="#7fb6ff" />
+        <Suspense fallback={null}><group position={[0, -0.6, 0]}><Turntable><Avatar character={character} player={player} npc outfit tint={look.robot_color} style={look.robot_style} clothes={{ top: o.top, bottom: o.bottom, hat: o.hat, glasses: o.glasses, hatColor: o.hatColor }} /></Turntable></group></Suspense></Canvas>
     </div>
     <Button className="w-full" variant="secondary" onClick={roll}><Shuffle className="size-4" /> Surprise me</Button>
     <div className="grid grid-cols-2 gap-1 rounded-lg bg-muted p-1">{(["hats", "glasses"] as const).map((t) => <button key={t} onClick={() => setTab(t)} className={`rounded-md py-1.5 text-xs font-medium ${tab === t ? "bg-background text-foreground" : "text-muted-foreground"}`}>{t === "hats" ? "🎩 Hats" : "🕶️ Glasses"}</button>)}</div>

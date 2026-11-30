@@ -60,7 +60,7 @@ export const PARKED_CARS: ParkedCar[] = (() => {
 /** Loop the driving cars follow (a square of avenues around the plaza), in the right-hand lane. */
 export const DRIVE_LOOP = 68;
 /** Help robot standing near the spawn. */
-export const HELP_BOT = { x: 5.5, z: 20 };
+export const HELP_BOT = { x: 3.5, z: 12 };
 
 export function citySolids(): Solid[] {
   const s: Solid[] = TOWERS.map((t) => ({ x: t.x, y: 0, z: t.z, w: t.w, h: t.h, d: t.d }));
