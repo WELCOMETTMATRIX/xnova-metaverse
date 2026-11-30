@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "16409a3d-cc32-423e-912b-93df51acc7ad",
-  "project_id": "d50ea857-4d0d-4dd1-9184-51a51ca530d6",
-  "url": "/__l5e/assets-v1/16409a3d-cc32-423e-912b-93df51acc7ad/helpbot.fbx",
-  "r2_key": "a/v1/d50ea857-4d0d-4dd1-9184-51a51ca530d6/16409a3d-cc32-423e-912b-93df51acc7ad/helpbot.fbx",
-  "original_filename": "helpbot.fbx",
-  "size": 879932,
   "content_type": "application/octet-stream",
-  "created_at": "2026-11-29T22:16:08Z"
+  "created_at": "2026-11-29T22:16:08Z",
+  "original_filename": "helpbot.fbx",
+  "project_id": "61055d24-6263-4e96-9c5a-d6d3652fff8a",
+  "r2_key": "a/v1/61055d24-6263-4e96-9c5a-d6d3652fff8a/16409a3d-cc32-423e-912b-93df51acc7ad/helpbot.fbx",
+  "size": 879932,
+  "url": "/__l5e/assets-v1/16409a3d-cc32-423e-912b-93df51acc7ad/helpbot.fbx",
+  "version": 1
 }

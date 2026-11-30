@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "33386c54-1f7a-4692-b0bb-06470aec2bd8",
-  "project_id": "d50ea857-4d0d-4dd1-9184-51a51ca530d6",
-  "url": "/__l5e/assets-v1/33386c54-1f7a-4692-b0bb-06470aec2bd8/helpbot_Normal.jpg",
-  "r2_key": "a/v1/d50ea857-4d0d-4dd1-9184-51a51ca530d6/33386c54-1f7a-4692-b0bb-06470aec2bd8/helpbot_Normal.jpg",
-  "original_filename": "helpbot_Normal.jpg",
-  "size": 120677,
   "content_type": "image/jpeg",
-  "created_at": "2026-11-29T22:16:15Z"
+  "created_at": "2026-11-29T22:16:15Z",
+  "original_filename": "helpbot_Normal.jpg",
+  "project_id": "61055d24-6263-4e96-9c5a-d6d3652fff8a",
+  "r2_key": "a/v1/61055d24-6263-4e96-9c5a-d6d3652fff8a/33386c54-1f7a-4692-b0bb-06470aec2bd8/helpbot_Normal.jpg",
+  "size": 120677,
+  "url": "/__l5e/assets-v1/33386c54-1f7a-4692-b0bb-06470aec2bd8/helpbot_Normal.jpg",
+  "version": 1
 }

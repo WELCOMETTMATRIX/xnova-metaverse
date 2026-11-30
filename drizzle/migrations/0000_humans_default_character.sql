@@ -1,1 +1,0 @@
-ALTER TABLE public.profiles ALTER COLUMN character SET DEFAULT 'boy';
