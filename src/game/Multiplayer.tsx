@@ -57,7 +57,7 @@ export function useLiveRoom(scope: string, player: Player, name: string, userId:
     }, NET_INTERVAL);
     return () => { clearInterval(timer); channelRef.current = null; roster.current.clear(); targets.current.clear(); void supabase.removeChannel(channel); };
   }, [scope, id, joined, player]);
-  useEffect(() => { const c = channelRef.current; if (c?.state === "joined") void c.track({ id, userId, name: name.slice(0, 32), joined, ...look }); }, [id, joined, name, userId, look.robot_style, look.robot_color, look.character, look.top, look.bottom, look.hat, look.hatColor, look.glasses]);
+  useEffect(() => { const c = channelRef.current; if (c?.state === "joined") void c.track({ id, userId, name: name.slice(0, 32), joined, ...look }); }, [id, joined, name, userId, look.robot_style, look.robot_color, look.character, look.top, look.bottom, look.hat, look.hatColor, look.glasses, look.model]);
   return { peers, status, targets, id, player };
 }
 const NEAR_IN = 3.5, NEAR_OUT = 5;
@@ -86,7 +86,7 @@ function Remote({ peer, live }: { peer: Peer; live: LiveRoom }) {
   const open = selected || near && !dismissed;
   useEffect(() => { if (open) card.show({ key: peer.id, userId: peer.userId, name: peer.name, style: peer.robot_style, close: () => { setSelected(false); setDismissed(true); } }); else card.hide(peer.id); }, [open, peer.id, peer.userId, peer.name, peer.robot_style]);
   useEffect(() => () => card.hide(peer.id), [peer.id]);
-  return <><group onClick={(e) => { e.stopPropagation(); if (e.delta < 5) setSelected((v) => !v); }}><Suspense fallback={null}><Avatar npc player={player} hidden={!visible} character={peer.character} clothes={{ top: peer.top ?? null, bottom: peer.bottom ?? null, hat: peer.hat ?? "none", glasses: peer.glasses ?? "none", hatColor: peer.hatColor ?? "#1f2430" }} tint={peer.robot_color} style={peer.robot_style} /></Suspense></group><group ref={label} visible={visible}>
+  return <><group onClick={(e) => { e.stopPropagation(); if (e.delta < 5) setSelected((v) => !v); }}><Suspense fallback={null}><Avatar npc player={player} hidden={!visible} character={peer.character} {...(peer.model ? { model: peer.model } : {})} clothes={{ top: peer.top ?? null, bottom: peer.bottom ?? null, hat: peer.hat ?? "none", glasses: peer.glasses ?? "none", hatColor: peer.hatColor ?? "#1f2430" }} tint={peer.robot_color} style={peer.robot_style} /></Suspense></group><group ref={label} visible={visible}>
     <Html center position-y={0.12} zIndexRange={[25, 20]}><Button variant="secondary" size="sm" className="h-6 max-w-40 truncate px-2 text-[10px]" aria-label={`View citizen ${peer.name}`} onClick={() => setSelected((v) => !v)}>{peer.name}</Button></Html>
 
   </group></>;

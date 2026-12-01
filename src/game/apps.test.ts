@@ -24,11 +24,7 @@ describe("XNOVA app directory", () => {
     expect(appUrl(named("Website I"), "vercel")).toBeNull();
   });
 
-  it("does not invent a Lovable address for a Vercel-only app", () => {
-    const app = named("XMapverse");
-    expect(appUrl(app, "lovable")).toBeNull();
-    expect(appUrl(app, "vercel")).toBe("https://xmapverse.vercel.app/");
-  });
+  it("no longer lists Mapverse", () => { expect(APPS.some((a) => /mapverse/i.test(a.name))).toBe(false); });
 
   it("uses only public HTTPS deployments", () => {
     for (const app of APPS) {

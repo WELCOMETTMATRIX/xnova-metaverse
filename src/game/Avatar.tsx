@@ -8,6 +8,8 @@ import HumanAvatar from "./HumanAvatar";
 import TransformFx from "./TransformFx";
 import HeadGear, { type Gear } from "./Accessories";
 import { useOutfit } from "./outfit-store";
+import CustomAvatar from "./CustomAvatar";
+import { useCustomModel } from "./character-store";
 import { createRobotCharacter } from "./robot/character";
 import { createRobotAnimations } from "./robot/animations";
 import { pickClip, LOOPING_EMOTES } from "./emotes";
@@ -66,10 +68,11 @@ function RobotAvatar({ player, hidden = false, tint, npc = false, style = "class
   return <group ref={root}><group scale={RIG_SCALE}><primitive object={rig.root} /></group></group>;
 }
 
-type AvatarProps = { player: Player; hidden?: boolean; tint?: string; npc?: boolean; style?: RobotStyle; character?: Character; outfit?: boolean; clothes?: { top: string | null; bottom: string | null } & Partial<Gear> };
+type AvatarProps = { player: Player; hidden?: boolean; tint?: string; npc?: boolean; style?: RobotStyle; character?: Character; outfit?: boolean; clothes?: { top: string | null; bottom: string | null } & Partial<Gear>; model?: string };
 
 /** Citizen body: the procedural robot or a cute human, with a transform burst whenever the character changes. */
-export default function Avatar({ character = "boy", outfit, clothes, ...props }: AvatarProps) {
+export default function Avatar({ character = "boy", outfit, clothes, model, ...props }: AvatarProps) {
+  const ownModel = useCustomModel();
   const first = useRef(character);
   const [burst, setBurst] = useState(0);
   useEffect(() => { if (character !== first.current) { first.current = character; setBurst((b) => b + 1); } }, [character]);
@@ -79,7 +82,7 @@ export default function Avatar({ character = "boy", outfit, clothes, ...props }:
   return (
     <>
       <group><PopIn key={character} player={props.player} animate={burst > 0}>
-        {character === "robot" ? <RobotAvatar {...props} /> : <HumanAvatar {...props} character={character} outfit={outfit ?? !props.npc} {...(clothes ? { clothes } : {})} />}
+        {character === "robot" ? <RobotAvatar {...props} /> : character === "custom" ? ((model ?? (mine ? ownModel : null)) ? <CustomAvatar path={(model ?? ownModel)!} player={props.player} hidden={props.hidden ?? false} npc={props.npc ?? false} fallback={<HumanAvatar {...props} character="boy" outfit={false} />} /> : <HumanAvatar {...props} character="boy" outfit={false} />) : <HumanAvatar {...props} character={character} outfit={outfit ?? !props.npc} {...(clothes ? { clothes } : {})} />}
       </PopIn></group>
       <HeadGear player={props.player} character={character} gear={gear} hidden={props.hidden ?? false} npc={props.npc ?? false} />
       {burst > 0 && !props.hidden && <TransformFx key={burst} player={props.player} tint={props.tint} />}

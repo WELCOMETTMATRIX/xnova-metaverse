@@ -31,7 +31,6 @@ export const APPS: XApp[] = [
   { name: "Vytron", url: "https://vytronv2.lovable.app/", vercelUrl: "https://vytronv2.vercel.app", desc: "AI crypto engine & alerts", icon: "🪙", hue: 45 },
   { name: "Streams X", url: "https://anomalyxisx.lovable.app", desc: "Twitch streams and live channels", icon: "📺", hue: 265 },
   { name: "NFT World Pack", url: "https://nft-pack-worlds.lovable.app/", vercelUrl: "https://nft-pack-worlds.vercel.app/", desc: "A pack of collectible NFT worlds", icon: "🧩", hue: 215 },
-  { name: "XMapverse", vercelUrl: "https://xmapverse.vercel.app/", desc: "Interactive maps and connected places", icon: "🗺️", hue: 135 },
 ];
 
 export const ABOUT = {

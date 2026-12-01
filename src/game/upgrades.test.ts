@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { MAX_CITIZENS, NET_INTERVAL, normalizeLook, validUsername } from "./citizen";
+import { MAX_CITIZENS, NET_INTERVAL, netInterval, normalizeLook, validUsername } from "./citizen";
 import { browser, safeWebUrl } from "./browser-store";
 import { FEATURED_NFT_URLS } from "./nft-data";
 import { nftLocation, modelUrl } from "./nft";
@@ -50,7 +50,7 @@ describe("requested upgrades", () => {
     expect(clampPanel(1500, 1200, 855, 642)).toEqual({ width: 831, height: 618 });
     expect(clampPanel(1500, 1200, 390, 844)).toEqual({ width: 366, height: 820 });
   });
-  it("keeps casual rooms within the eight-player network budget", () => { expect(MAX_CITIZENS).toBe(8); expect(MAX_CITIZENS ** 2 * (1000 / NET_INTERVAL)).toBeLessThanOrEqual(260); });
+  it("admits 50 citizens and slows updates as sessions grow", () => { expect(MAX_CITIZENS).toBe(50); expect(netInterval(8)).toBe(NET_INTERVAL); expect(netInterval(50)).toBeGreaterThan(NET_INTERVAL); });
   it("resumes movement once a typing field is removed", () => {
     const field = document.createElement("input"); document.body.append(field); field.focus(); input.keys.add("KeyW");
     expect(readMove().fwd).toBe(0); field.remove(); expect(readMove().fwd).toBe(1);
