@@ -9,6 +9,7 @@ import type { Player } from "./sim";
 import { input } from "./input";
 import { garmentOf, tintTexel } from "@/components/mall/appearance";
 import { useOutfit } from "./outfit-store";
+import { measureHead, setHeadAnchor } from "./head-anchor";
 
 function recolor(orig: THREE.Texture, character: "boy" | "girl", top: string | null, bottom: string | null) {
   const img = orig.image as HTMLImageElement | HTMLCanvasElement | ImageBitmap | undefined;
@@ -58,6 +59,8 @@ export default function HumanAvatar({ player, character, hidden = false, npc = f
     m.scale.setScalar(HEIGHT / Math.max(box.max.y - box.min.y, 0.001));
     return m;
   }, [scene]);
+  const head = useMemo(() => measureHead(model), [model]);
+  useEffect(() => { setHeadAnchor(player, head); return () => setHeadAnchor(player, null); }, [player, head]);
   const ownTop = useOutfit((o) => (outfit ? o.top : null));
   const ownBottom = useOutfit((o) => (outfit ? o.bottom : null));
   // Remote citizens wear the colours they broadcast; you wear the ones picked on your phone.

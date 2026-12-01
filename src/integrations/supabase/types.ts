@@ -140,6 +140,7 @@ export type Database = {
           avatar_url: string
           character: string
           created_at: string
+          custom_model: string
           display_name: string
           id: string
           robot_color: string
@@ -149,6 +150,7 @@ export type Database = {
           avatar_url?: string
           character?: string
           created_at?: string
+          custom_model?: string
           display_name?: string
           id: string
           robot_color?: string
@@ -158,6 +160,7 @@ export type Database = {
           avatar_url?: string
           character?: string
           created_at?: string
+          custom_model?: string
           display_name?: string
           id?: string
           robot_color?: string

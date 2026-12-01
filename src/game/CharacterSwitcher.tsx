@@ -3,7 +3,7 @@ import { Bot, Sparkles } from "lucide-react";
 import { CHARACTERS, type Character } from "./citizen";
 import { characterStore, nextCharacter, useCharacter } from "./character-store";
 
-const ICON: Record<Character, string> = { robot: "🤖", boy: "🧑", girl: "👧" };
+const ICON: Record<Character, string> = { robot: "🤖", boy: "🧑", girl: "👧", custom: "🧩" };
 
 /** HUD control to transform between the robot and the cute human characters (C cycles). */
 export default function CharacterSwitcher({ className = "", hotkey = false }: { className?: string; hotkey?: boolean }) {

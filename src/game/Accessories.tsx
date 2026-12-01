@@ -1,26 +1,26 @@
 import { useFrame } from "@react-three/fiber";
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import type { Character } from "./citizen";
 import type { Player } from "./sim";
 import { input } from "./input";
+import { getHeadAnchor } from "./head-anchor";
 import type { GlassesId, HatId } from "./accessories";
 
 export type Gear = { hat: HatId; glasses: GlassesId; hatColor: string };
 
-// Citizen-body space → "unit head" (radius 1, top y=1, face at z=1).
-// Absolute proportions avoid the GLB's skinned head bone hiding attached meshes.
-const GEAR_FIT: Record<Character, { hatY: number; glassesY: number; z: number; s: number }> = {
-  boy: { hatY: 1.14, glassesY: 1.01, z: 0.025, s: 0.28 },
-  girl: { hatY: 1.14, glassesY: 1.01, z: 0.025, s: 0.28 },
-  robot: { hatY: 1.62, glassesY: 1.4, z: 0.02, s: 0.34 },
+// Fallback fit when a body has no measurable head yet (unit head: radius 1, top y=1, face z=1).
+const FALLBACK: Record<Character, { y: number; s: number }> = {
+  boy: { y: 1.0, s: 0.3 }, girl: { y: 1.0, s: 0.3 }, robot: { y: 1.45, s: 0.3 }, custom: { y: 1.5, s: 0.15 },
 };
 
-const gold = () => new THREE.MeshPhysicalMaterial({ color: "#e8b923", metalness: 1, roughness: 0.22, clearcoat: 0.6 });
+const _q = new THREE.Quaternion(), _p = new THREE.Vector3();
+const GOLD = new THREE.MeshPhysicalMaterial({ color: "#e8b923", metalness: 1, roughness: 0.22, clearcoat: 0.6 });
 
 function Hat({ id, color }: { id: HatId; color: string }) {
   const cloth = useMemo(() => new THREE.MeshPhysicalMaterial({ color, roughness: 0.8, sheen: 1, sheenColor: new THREE.Color(color).lerp(new THREE.Color("#fff"), 0.4) }), [color]);
-  const metal = useMemo(gold, []);
+  useEffect(() => () => cloth.dispose(), [cloth]);
+  const metal = GOLD;
   if (id === "cap") return <group><mesh material={cloth} position-y={0.12} scale={[1.06, 0.82, 1.06]} castShadow><sphereGeometry args={[1, 64, 24, 0, Math.PI * 2, 0, Math.PI / 2]} /></mesh>
     <mesh material={cloth} position={[0, 0.16, 0.95]} rotation-x={0.12} scale={[0.85, 1, 0.7]}><cylinderGeometry args={[0.8, 0.8, 0.06, 48, 1, false, -Math.PI / 2, Math.PI]} /></mesh>
     <mesh material={cloth} position-y={0.95}><sphereGeometry args={[0.1, 16, 12]} /></mesh>
@@ -69,19 +69,34 @@ function Glasses({ id }: { id: GlassesId }) {
 
 const heart = (() => { const s = new THREE.Shape(); s.moveTo(0, -0.3); s.bezierCurveTo(0.9, 0.4, 0.4, 1.1, 0, 0.6); s.bezierCurveTo(-0.4, 1.1, -0.9, 0.4, 0, -0.3); return s; })();
 
-/** Body-following gear: stable on both the procedural robot and skinned human GLBs. */
+/** Gear that follows the measured head (position, tilt and size), so hats and glasses fit every body. */
 export default function HeadGear({ player, character, gear, hidden = false, npc = false }: { player: Player; character: Character; gear: Gear; hidden?: boolean; npc?: boolean }) {
-  const root = useRef<THREE.Group>(null);
+  const root = useRef<THREE.Group>(null), hat = useRef<THREE.Group>(null), eyes = useRef<THREE.Group>(null);
   useFrame(() => {
     const g = root.current; if (!g) return;
-    g.position.set(player.x, player.y, player.z);
-    g.rotation.y = player.heading;
     g.visible = !hidden && (npc || !input.first);
+    if (!g.visible) return;
+    const a = getHeadAnchor(player);
+    if (a && a.bone.parent) {
+      _p.copy(a.center); a.bone.localToWorld(_p);
+      g.parent?.worldToLocal(_p);
+      g.position.copy(_p);
+      a.bone.getWorldQuaternion(_q).multiply(a.offsetQ);
+      g.quaternion.copy(_q);
+      const s = a.radius * 1.08;
+      g.scale.setScalar(1);
+      hat.current?.scale.setScalar(s); hat.current?.position.set(0, a.top - s * 0.9, 0);
+      eyes.current?.scale.setScalar(a.radius); eyes.current?.position.set(0, -a.top * 0.12, a.front - a.radius);
+    } else {
+      const f = FALLBACK[character];
+      g.position.set(player.x, player.y + f.y, player.z); g.rotation.set(0, player.heading, 0);
+      hat.current?.scale.setScalar(f.s); hat.current?.position.set(0, 0, 0);
+      eyes.current?.scale.setScalar(f.s); eyes.current?.position.set(0, -0.03, 0);
+    }
   });
   if (gear.hat === "none" && gear.glasses === "none") return null;
-  const fit = GEAR_FIT[character];
-  return <group ref={root} position={[player.x, player.y, player.z]} rotation-y={player.heading}>
-    <group position={[0, fit.hatY, fit.z]} scale={fit.s}><Hat id={gear.hat} color={gear.hatColor} /></group>
-    <group position={[0, fit.glassesY, fit.z]} scale={fit.s}><Glasses id={gear.glasses} /></group>
+  return <group ref={root} visible={false}>
+    <group ref={hat}><Hat id={gear.hat} color={gear.hatColor} /></group>
+    <group ref={eyes}><Glasses id={gear.glasses} /></group>
   </group>;
 }

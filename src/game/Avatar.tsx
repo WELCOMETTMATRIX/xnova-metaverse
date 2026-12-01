@@ -11,6 +11,7 @@ import { useOutfit } from "./outfit-store";
 import { createRobotCharacter } from "./robot/character";
 import { createRobotAnimations } from "./robot/animations";
 import { pickClip, LOOPING_EMOTES } from "./emotes";
+import { measureHead, setHeadAnchor } from "./head-anchor";
 
 export const AVATAR_HEIGHT = 1.75;
 // The procedural robot stands ~2.2 units tall; scale it to citizen height.
@@ -22,6 +23,8 @@ function RobotAvatar({ player, hidden = false, tint, npc = false, style = "class
   const root = useRef<THREE.Group>(null);
   const rig = useMemo(() => createRobotCharacter(tint, style), [tint, style]);
   useEffect(() => () => rig.dispose(), [rig]);
+  const head = useMemo(() => measureHead(rig.root, RIG_SCALE), [rig]);
+  useEffect(() => { setHeadAnchor(player, head); return () => setHeadAnchor(player, null); }, [player, head]);
   const mixer = useMemo(() => new THREE.AnimationMixer(rig.root), [rig]);
   const actions = useMemo(() => new Map(getClips().map((c) => {
     const a = mixer.clipAction(c);
