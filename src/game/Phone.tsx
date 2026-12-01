@@ -93,7 +93,7 @@ export default function Phone({ onTeleport, playerPos }: { onTeleport?: (x: numb
               {screen === "robot" && <CitizenEditor />}
               {screen === "phone" && <PhoneApp onSignIn={() => { setOpen(false); nav({ to: "/auth" }); }} />}
               {screen === "messages" && <Messages close={() => setOpen(false)} onSignIn={() => { setOpen(false); nav({ to: "/auth" }); }} />}
-              {screen === "games" && <GamesApp close={() => setOpen(false)} />}
+              {screen === "games" && <GamesApp close={() => setOpen(false)} launch={launch} />}
               {screen === "shops" && <ShopsApp close={() => setOpen(false)} />}
               {screen === "rooms" && <RoomsApp close={() => setOpen(false)} />}
               {screen === "studio" && <Studio close={() => setOpen(false)} />}
@@ -307,13 +307,19 @@ function Settings() {
 }
 
 
-function GamesApp({ close }: { close: () => void }) {
+function GamesApp({ close, launch }: { close: () => void; launch: (u: string, n: string) => void }) {
   const nav = useNavigate();
+  const openApp = useOpenApp(launch, () => undefined);
+  const chess = APPS.find((app) => app.name === "V Chess");
   const games = useQuery({ queryKey: ["rooms", "published"], queryFn: listPublished });
   const list = (games.data ?? []).filter((r) => r.kind === "game");
   return (
     <div className="space-y-3">
       <h2 className="text-lg font-bold">Games</h2>
+      {chess && <button onClick={() => openApp(chess)} className="flex w-full items-center gap-3 rounded-2xl bg-muted/60 p-4 text-left">
+        <span className="text-3xl" aria-hidden="true">{chess.icon}</span>
+        <span><span className="block text-[10px] font-semibold tracking-widest text-primary">FEATURED GAME</span><span className="mt-1 block text-base font-bold">{chess.name}</span><span className="block text-xs text-muted-foreground">{chess.desc}</span></span>
+      </button>}
       <button onClick={() => { close(); nav({ to: "/museum" }); }} className="block w-full overflow-hidden rounded-2xl bg-[linear-gradient(135deg,oklch(0.35_0.08_60),oklch(0.18_0.02_260))] p-4 text-left">
         <p className="text-[10px] font-semibold tracking-widest text-primary">FEATURED</p>
         <p className="mt-1 text-base font-bold">Memexcorp Museum</p>

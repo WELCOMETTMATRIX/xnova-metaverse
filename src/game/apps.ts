@@ -9,6 +9,9 @@ export function appUrl(app: XApp, host: AppHost): string | null {
 /** The XNOVA app directory. Both addresses come from the project's published app portfolio. */
 export const APPS: XApp[] = [
   { name: "Notes 3D", url: "https://mindgarden-note.lovable.app", vercelUrl: "https://mindgarden-note.vercel.app", desc: "AI notes, 3D, hand gestures & controls", icon: "🧠", hue: 150 },
+  { name: "Documentation", url: "https://xnov-docu.lovable.app", desc: "XNOVA guides and technical documentation", icon: "📚", hue: 205 },
+  { name: "XNOVA AI", url: "https://loy-ai.lovable.app", desc: "Your XNOVA AI assistant", icon: "🤖", hue: 175 },
+  { name: "V Chess", url: "https://vchess.lovable.app", desc: "Play chess in the XNOVA universe", icon: "♟️", hue: 220 },
   { name: "Website I", url: "https://anomalyxis.lovable.app", desc: "AAA website design", icon: "✨", hue: 180 },
   { name: "Website II", url: "https://anomalyxis1.lovable.app/", vercelUrl: "https://anomalyxis1.vercel.app/", desc: "AAA website design and website phone", icon: "⚡", hue: 35 },
   { name: "The Space", url: "https://thespacex.lovable.app/", vercelUrl: "https://thespacex.vercel.app/", desc: "NFT mini metaverse", icon: "🚀", hue: 220 },
@@ -29,8 +32,8 @@ export const APPS: XApp[] = [
   { name: "3D Token", url: "https://mythic-coin-gallery.lovable.app/", desc: "3D token NFT project", icon: "💎", hue: 240 },
   { name: "Cosmic", url: "https://cosmic-explorer-x.lovable.app", desc: "Cosmic explorer", icon: "🌌", hue: 270 },
   { name: "Vytron", url: "https://vytronv2.lovable.app/", vercelUrl: "https://vytronv2.vercel.app", desc: "AI crypto engine & alerts", icon: "🪙", hue: 45 },
-  { name: "Streams X", url: "https://anomalyxisx.lovable.app", desc: "Twitch streams and live channels", icon: "📺", hue: 265 },
-  { name: "NFT World Pack", url: "https://nft-pack-worlds.lovable.app/", vercelUrl: "https://nft-pack-worlds.vercel.app/", desc: "A pack of collectible NFT worlds", icon: "🧩", hue: 215 },
+  { name: "Stream X", url: "https://xtik.lovable.app", desc: "Twitch streams and live channels", icon: "📺", hue: 265 },
+  { name: "NFT World Pack", url: "https://pack-verse.lovable.app", desc: "A pack of collectible NFT worlds", icon: "🧩", hue: 215 },
 ];
 
 export const ABOUT = {

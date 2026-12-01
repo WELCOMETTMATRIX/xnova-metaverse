@@ -24,6 +24,30 @@ describe("XNOVA app directory", () => {
     expect(appUrl(named("Website I"), "vercel")).toBeNull();
   });
 
+  it("opens the XNOVA documentation deployment", () => {
+    expect(appUrl(named("Documentation"), "lovable")).toBe("https://xnov-docu.lovable.app");
+  });
+
+  it("opens the XNOVA AI deployment", () => {
+    expect(appUrl(named("XNOVA AI"), "lovable")).toBe("https://loy-ai.lovable.app");
+  });
+
+  it("opens V Chess from the phone", () => {
+    expect(appUrl(named("V Chess"), "lovable")).toBe("https://vchess.lovable.app");
+  });
+
+  it("uses only the new Stream X deployment", () => {
+    const app = named("Stream X");
+    expect(appUrl(app, "lovable")).toBe("https://xtik.lovable.app");
+    expect(appUrl(app, "vercel")).toBeNull();
+  });
+
+  it("uses only the new NFT World Pack deployment", () => {
+    const app = named("NFT World Pack");
+    expect(appUrl(app, "lovable")).toBe("https://pack-verse.lovable.app");
+    expect(appUrl(app, "vercel")).toBeNull();
+  });
+
   it("no longer lists Mapverse", () => { expect(APPS.some((a) => /mapverse/i.test(a.name))).toBe(false); });
 
   it("uses only public HTTPS deployments", () => {
