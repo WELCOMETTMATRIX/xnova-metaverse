@@ -1,9 +1,11 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { checkableUrl, frameAllowed } from "./embed";
 
 /** Reports whether an app tab URL can be shown in a frame. Unknown results count as embeddable. */
 export const checkEmbed = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
   .inputValidator((d: unknown) => z.object({ url: z.string().url().max(2000) }).parse(d))
   .handler(async ({ data }): Promise<{ embeddable: boolean }> => {
     const u = checkableUrl(data.url);
