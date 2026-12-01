@@ -1,4 +1,7 @@
 # XNOVA roadmap
+- [ ] Add iOS/Android-only movement and camera joysticks across playable areas.
+- [ ] Add manifest-only home-screen installation with the existing XNOVA logo.
+- [ ] Repair citizen-name persistence and verify saving after reload.
 - [x] Main metaverse, characters, shops, partner logos and Cloud data merged.
 - [x] Printify products and OpenSea lookups connected with saved project secrets.
 - [x] Add an in-phone Lovable/Vercel switch and complete the uploaded app directory.
