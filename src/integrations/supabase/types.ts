@@ -21,6 +21,7 @@ export type Database = {
           id: string
           sender_id: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           created_at?: string
@@ -51,6 +52,7 @@ export type Database = {
           requester_id: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           addressee_id: string
           created_at?: string
@@ -91,6 +93,7 @@ export type Database = {
           room_id: string | null
           sender_id: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           created_at?: string
@@ -115,6 +118,7 @@ export type Database = {
           number: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           number: string
@@ -146,6 +150,7 @@ export type Database = {
           robot_color: string
           robot_style: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string
           character?: string
@@ -171,7 +176,7 @@ export type Database = {
       rooms: {
         Row: {
           created_at: string
-          data: Json
+          data: NonNullable<Json>
           description: string
           id: string
           kind: string
@@ -183,9 +188,10 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           description?: string
           id?: string
           kind?: string
@@ -199,7 +205,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           description?: string
           id?: string
           kind?: string

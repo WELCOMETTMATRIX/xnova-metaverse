@@ -1,1 +1,0 @@
-CREATE POLICY "citizen models readable" ON storage.objects FOR SELECT TO anon, authenticated USING (bucket_id = 'citizen-models');

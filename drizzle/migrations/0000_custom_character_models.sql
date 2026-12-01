@@ -1,4 +1,0 @@
-ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS custom_model text NOT NULL DEFAULT '';
-CREATE POLICY "citizen models upload own" ON storage.objects FOR INSERT TO authenticated WITH CHECK (bucket_id = 'citizen-models' AND (storage.foldername(name))[1] = (select auth.uid())::text);
-CREATE POLICY "citizen models update own" ON storage.objects FOR UPDATE TO authenticated USING (bucket_id = 'citizen-models' AND (storage.foldername(name))[1] = (select auth.uid())::text);
-CREATE POLICY "citizen models delete own" ON storage.objects FOR DELETE TO authenticated USING (bucket_id = 'citizen-models' AND (storage.foldername(name))[1] = (select auth.uid())::text);
