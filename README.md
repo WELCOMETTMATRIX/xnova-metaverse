@@ -39,7 +39,7 @@ The output is `.vercel/output`; this is a full-stack deployment, not a static SP
 
 Set `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, `VITE_SUPABASE_PROJECT_ID`, `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `OPENSEA_API_KEY` and `PRINTIFY_API_TOKEN` in the deployment environment. The last two are server-only secrets and must never receive a `VITE_` prefix.
 
-Managed Google/Lovable OAuth and `/__l5e/assets-v1/` model URLs use Lovable-hosted infrastructure. An independent Vercel deployment therefore needs the corresponding OAuth proxy and asset proxy or separately hosted assets. For working managed social sign-in without that extra infrastructure, publish through Lovable. The in-phone Lovable/Vercel selector opens the external XNOVA apps; it does not switch this app's backend or hosting.
+`vercel.json` forwards `/__l5e/assets-v1/*` model and texture requests to this project's Lovable deployment (`xnova-metaverse.lovable.app`), so Vercel can use the same hosted assets. Managed Google/Lovable OAuth still uses Lovable-hosted infrastructure and requires its corresponding OAuth proxy for independent Vercel deployments. For managed social sign-in without extra infrastructure, publish through Lovable. The in-phone Lovable/Vercel selector opens the external XNOVA apps; it does not switch this app's backend or hosting.
 
 ## Player, movement and shared world code
 
