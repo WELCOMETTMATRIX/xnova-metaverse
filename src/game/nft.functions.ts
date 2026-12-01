@@ -4,6 +4,7 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { mediaUrl, modelUrl, nftLocation, type Nft } from "./nft";
 import { FEATURED_NFT_URLS } from "./nft-data";
 import { FEATURED_MODELS } from "./nft-models";
+import { cacheMatch, cachePut, safeCache } from "./nft-cache";
 
 type RawNft = { name?: string; image_url?: string; display_image_url?: string; animation_url?: string; display_animation_url?: string; metadata_url?: string; identifier?: string; opensea_url?: string; contract?: string; chain?: string };
 async function resolveModel(item: RawNft, url: string): Promise<string> {
@@ -25,13 +26,13 @@ async function resolveModel(item: RawNft, url: string): Promise<string> {
 }
 async function openseaRead(path: string, key: string): Promise<Response> {
   const request = new Request(`https://api.opensea.io/api/v2/${path}`);
-  const cache = typeof caches === "undefined" ? null : await caches.open("xnova-public-nft-metadata");
-  const cached = await cache?.match(request);
+  const cache = await safeCache();
+  const cached = await cacheMatch(cache, request);
   if (cached) return cached;
   const response = await fetch(request, { headers: { "x-api-key": key, accept: "application/json" }, signal: AbortSignal.timeout(15000) });
   if (response.ok && cache) {
     const safe = new Response(await response.clone().text(), { headers: { "content-type": "application/json", "cache-control": "public, max-age=3600" } });
-    await cache.put(request, safe);
+    await cachePut(cache, request, safe);
   }
   return response;
 }

@@ -25,7 +25,7 @@ export async function getRoom(id: string): Promise<RoomRow | null> {
 }
 export type RoomInput = { title: string; description: string; kind: string; theme: string; published: boolean; data: RoomData; owner_name: string };
 export async function saveRoom(uid: string, input: RoomInput, id?: string): Promise<string> {
-  const row = { ...input, data: input.data as unknown as Json };
+  const row = { ...input, data: input.data as unknown as NonNullable<Json> };
   if (id) {
     const { error } = await supabase.from("rooms").update(row).eq("id", id);
     if (error) throw error;
