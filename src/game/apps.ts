@@ -9,7 +9,7 @@ export function appUrl(app: XApp, host: AppHost): string | null {
 /** The XNOVA app directory. Both addresses come from the project's published app portfolio. */
 export const APPS: XApp[] = [
   { name: "Notes 3D", url: "https://mindgarden-note.lovable.app", vercelUrl: "https://mindgarden-note.vercel.app", desc: "AI notes, 3D, hand gestures & controls", icon: "🧠", hue: 150 },
-  { name: "Documentation", url: "https://xnov-docu.lovable.app", desc: "XNOVA guides and technical documentation", icon: "📚", hue: 205 },
+  { name: "XNOVA Docs", url: "https://xnov-docu.lovable.app", desc: "Guides, architecture and technical documentation", icon: "📚", hue: 205 },
   { name: "XNOVA AI", url: "https://loy-ai.lovable.app", desc: "Your XNOVA AI assistant", icon: "🤖", hue: 175 },
   { name: "V Chess", url: "https://vchess.lovable.app", desc: "Play chess in the XNOVA universe", icon: "♟️", hue: 220 },
   { name: "Website I", url: "https://anomalyxis.lovable.app", desc: "AAA website design", icon: "✨", hue: 180 },

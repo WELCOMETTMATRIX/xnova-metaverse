@@ -112,9 +112,9 @@ export default function Phone({ onTeleport, playerPos }: { onTeleport?: (x: numb
 
 function AppIcon({ icon, label, hue, onClick }: { icon: string; label: string; hue: number; onClick: () => void }) {
   return (
-    <Button variant="ghost" onClick={onClick} aria-label={label} className="group h-auto flex-col gap-1.5 p-0 hover:bg-transparent">
+    <Button variant="ghost" onClick={onClick} aria-label={label} className="group h-auto w-full min-w-0 flex-col gap-1.5 p-0 hover:bg-transparent">
       <span className="app-icon grid size-12 place-items-center rounded-xl text-2xl shadow-lg ring-1 ring-border transition group-hover:scale-105 group-active:scale-95" style={iconBg(hue)}>{icon}</span>
-      <span className="min-h-7 w-14 whitespace-normal text-center text-[10px] font-medium leading-tight text-foreground">{label}</span>
+      <span className="min-h-7 w-full min-w-0 whitespace-normal break-words px-0.5 text-center text-[10px] font-medium leading-tight tracking-tight text-foreground">{label}</span>
     </Button>
   );
 }

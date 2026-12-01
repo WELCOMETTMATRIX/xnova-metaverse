@@ -25,7 +25,7 @@ describe("XNOVA app directory", () => {
   });
 
   it("opens the XNOVA documentation deployment", () => {
-    expect(appUrl(named("Documentation"), "lovable")).toBe("https://xnov-docu.lovable.app");
+    expect(appUrl(named("XNOVA Docs"), "lovable")).toBe("https://xnov-docu.lovable.app");
   });
 
   it("opens the XNOVA AI deployment", () => {

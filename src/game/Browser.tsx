@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ExternalLink, Minus, RotateCw, X, Globe, Grid2X2, Smartphone, Move, Maximize2, Minimize2, Scaling } from "lucide-react";
+import { ExternalLink, Minus, RotateCw, X, Globe, Grid2X2, Smartphone, Move, Maximize2, Minimize2, Scaling, LoaderCircle } from "lucide-react";
 import { browser, useBrowser } from "./browser-store";
 import { input } from "./input";
 import { phone } from "./phone-store";
@@ -10,18 +10,26 @@ import { checkEmbed } from "./embed.functions";
 
 /** Shows the app in a frame, or a clear open-in-new-tab card when the site refuses to be embedded. */
 function AppFrame({ url, title, reload }: { url: string; title: string; reload: number }) {
+  const [loaded, setLoaded] = useState(false);
+  const [failed, setFailed] = useState(false);
   const check = useQuery({ queryKey: ["embed", url], queryFn: () => checkEmbed({ data: { url } }), staleTime: 60 * 60_000, retry: 0 });
-  if (check.data?.embeddable === false) return (
+  useEffect(() => { setLoaded(false); setFailed(false); }, [url, reload]);
+  if (check.data?.embeddable === false || failed) return (
     <div className="grid h-full place-items-center bg-background p-6 text-center">
       <div className="max-w-xs space-y-3">
         <Globe className="mx-auto size-8 text-primary" />
         <p className="text-sm font-semibold">{title} can't open inside the metaverse</p>
-        <p className="text-xs text-muted-foreground">This site only allows being opened on its own page.</p>
+        <p className="text-xs text-muted-foreground">Open the app on its own page, then return to XNOVA whenever you're ready.</p>
         <Button asChild><a href={url} target="_blank" rel="noreferrer"><ExternalLink className="size-4" />Open in new tab</a></Button>
       </div>
     </div>
   );
-  return <iframe key={`${url}-${reload}`} src={url} title={title} className="h-full min-h-0 w-full flex-1 bg-background" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads" allow="clipboard-write; fullscreen; autoplay" allowFullScreen />;
+  return <div className="relative h-full min-h-0 w-full flex-1 bg-background">
+    {!loaded && <div role="status" className="absolute inset-0 z-10 grid place-items-center bg-background p-6 text-center">
+      <div><LoaderCircle className="mx-auto size-7 animate-spin text-primary" /><p className="mt-3 text-sm font-semibold">Opening {title}</p><p className="mt-1 text-xs text-muted-foreground">Connecting you securely…</p></div>
+    </div>}
+    <iframe key={`${url}-${reload}`} src={url} title={title} onLoad={() => setLoaded(true)} onError={() => setFailed(true)} className="absolute inset-0 size-full bg-background" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads" allow="clipboard-write; fullscreen; autoplay" />
+  </div>;
 }
 
 export default function Browser() {
