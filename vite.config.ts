@@ -13,6 +13,12 @@ export default defineConfig({
   vite: {
     server: {
       allowedHosts: [".vercel.run"],
+      proxy: {
+        "/__l5e/assets-v1/": {
+          target: "https://xnova-metaverse.lovable.app",
+          changeOrigin: true,
+        },
+      },
     },
   },
   nitro: { preset: process.env["VERCEL"] === "1" ? "vercel" : "cloudflare-module" },
