@@ -14,3 +14,5 @@
 - [ ] Audit player GLBs, movement, textures, routes and hosted assets; document exact builds.
 - [ ] Run tests, production builds and browser checks; commit the finished changes.
 - [ ] Verify a real call between two signed-in friends on two devices — needs two user devices.
+
+- [ ] updates coming soon
