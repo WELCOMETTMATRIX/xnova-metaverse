@@ -8,6 +8,13 @@
       "when": 1796141729232,
       "tag": "0000_tighten_social_functions_models",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796175395081,
+      "tag": "0001_restore_signup_trigger_backfill",
+      "breakpoints": true
     }
   ]
 }

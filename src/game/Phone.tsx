@@ -192,12 +192,29 @@ function RoomCard({ r, onPlay, children }: { r: RoomRow; onPlay: () => void; chi
   );
 }
 
+const OFFICIAL_WORLDS = [
+  { id: "infinity", name: "Infinity NFT Gallery", desc: "ANOMALYXIS's endless gallery — or load any wallet's NFTs.", to: "/gallery", template: "infinity", bg: "linear-gradient(135deg,oklch(0.3 0.05 70),oklch(0.12 0.01 260))" },
+  { id: "holomall", name: "HoloMall", desc: "Obsidian and gold store with the live catalog.", to: "/mall", template: "holomall", bg: "linear-gradient(135deg,oklch(0.42 0.09 82),oklch(0.14 0.01 80))" },
+  { id: "boutique", name: "Boutique", desc: "Marble boutique with mannequins and vitrines.", to: "/boutique", template: "boutique", bg: "linear-gradient(135deg,oklch(0.55 0.05 80),oklch(0.25 0.02 60))" },
+  { id: "museum", name: "Memexcorp Museum", desc: "Marble hall of 3D NFTs.", to: "/museum", template: "museum", bg: "linear-gradient(135deg,oklch(0.35 0.08 60),oklch(0.18 0.02 260))" },
+];
+
 function RoomsApp({ close }: { close: () => void }) {
   const nav = useNavigate();
   const q = useQuery({ queryKey: ["rooms", "published"], queryFn: listPublished });
   return (
     <div>
-      <h3 className="mb-3 text-lg font-semibold">Explore rooms</h3>
+      <h3 className="mb-1 text-lg font-semibold">Worlds</h3>
+      <p className="mb-2 text-[11px] font-semibold tracking-widest text-muted-foreground">OFFICIAL WORLDS · OPEN TEMPLATES</p>
+      <div className="mb-4 space-y-2">{OFFICIAL_WORLDS.map((w) => (
+        <div key={w.id} className="rounded-2xl p-3" style={{ background: w.bg }}>
+          <p className="text-sm font-bold">{w.name}</p><p className="text-[11px] text-white/70">{w.desc}</p>
+          <div className="mt-2 flex gap-2">
+            <button onClick={() => { close(); window.location.assign(w.to); }} className="rounded-full bg-white/90 px-3 py-1 text-[11px] font-semibold text-black">Enter</button>
+            <button onClick={() => { close(); nav({ to: "/create", search: { template: w.template } }); }} className="rounded-full bg-white/15 px-3 py-1 text-[11px]">Use as template</button>
+          </div>
+        </div>))}</div>
+      <p className="mb-2 text-[11px] font-semibold tracking-widest text-muted-foreground">CITIZEN WORLDS</p>
       {q.isLoading && <p className="text-xs text-white/60">Loading…</p>}
       {q.data?.length === 0 && <p className="text-xs text-white/60">No public rooms yet. Be the first — open Studio.</p>}
       <div className="space-y-2">{q.data?.map((r) => <RoomCard key={r.id} r={r} onPlay={() => { close(); nav({ to: "/room/$id", params: { id: r.id } }); }} />)}</div>
@@ -258,6 +275,7 @@ function About() {
       <div className="mt-4 grid grid-cols-3 gap-2 text-[11px]">
         {[["🏙️", "Explore"], ["🛠️", "Create"], ["🎮", "Play"]].map(([i, l]) => <div key={l} className="rounded-xl bg-white/5 p-2"><p className="text-xl">{i}</p>{l}</div>)}
       </div>
+      <a href="/gallery" className="mt-4 block rounded-2xl bg-[linear-gradient(135deg,oklch(0.3_0.05_70),oklch(0.12_0.01_260))] p-4 text-left"><p className="text-[10px] font-semibold tracking-widest text-primary">ANOMALYXIS · INFINITY</p><p className="mt-1 text-base font-bold">Walk my NFT gallery</p><p className="text-xs text-white/70">Every NFT ANOMALYXIS owns across Ethereum, Polygon, Base and WAX.</p></a>
       <p className="mt-4 text-left text-xs font-semibold text-muted-foreground">POWERED BY</p>
       <PartnerLogos className="mt-2 text-left" />
       <p className="mt-4 text-[11px] text-white/50">Made by {ABOUT.creator} · {APPS.length} XNOVA apps</p>
@@ -320,11 +338,6 @@ function GamesApp({ close, launch }: { close: () => void; launch: (u: string, n:
         <span className="text-3xl" aria-hidden="true">{chess.icon}</span>
         <span><span className="block text-[10px] font-semibold tracking-widest text-primary">FEATURED GAME</span><span className="mt-1 block text-base font-bold">{chess.name}</span><span className="block text-xs text-muted-foreground">{chess.desc}</span></span>
       </button>}
-      <button onClick={() => { close(); nav({ to: "/museum" }); }} className="block w-full overflow-hidden rounded-2xl bg-[linear-gradient(135deg,oklch(0.35_0.08_60),oklch(0.18_0.02_260))] p-4 text-left">
-        <p className="text-[10px] font-semibold tracking-widest text-primary">FEATURED</p>
-        <p className="mt-1 text-base font-bold">Memexcorp Museum</p>
-        <p className="text-xs text-muted-foreground">Walk the wings of the Memexcorp collection</p>
-      </button>
       <p className="pt-1 text-xs font-semibold text-muted-foreground">PLAYER GAMES</p>
       {games.isLoading && <p className="text-xs text-muted-foreground">Loading games…</p>}
       {games.isError && <p className="text-xs text-destructive">Couldn't load games.</p>}

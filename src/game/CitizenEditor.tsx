@@ -33,7 +33,7 @@ export default function CitizenEditor() {
     if (!user || !validUsername(name)) return;
     setBusy(true);
     try {
-      const { error } = await supabase.from("profiles").update({ display_name: name.trim(), robot_style: style, robot_color: color }).eq("id", user.id).select("id").single();
+      const { error } = await supabase.from("profiles").upsert({ id: user.id, display_name: name.trim(), robot_style: style, robot_color: color }, { onConflict: "id" }).select("id").single();
       if (error) throw error;
       const auth = await supabase.auth.updateUser({ data: { full_name: name.trim() } });
       if (auth.error) throw auth.error;

@@ -21,12 +21,12 @@ const ICON: Record<ObjType, string> = { floor: "▭", wall: "▮", glass: "◫",
 
 type Draft = { title: string; description: string; published: boolean; data: RoomData };
 
-export default function Editor({ room }: { room?: RoomRow }) {
+export default function Editor({ room, template: templateId }: { room?: RoomRow; template?: string }) {
   const nav = useNavigate();
   const qc = useQueryClient();
   const { user } = useSession();
-  const [draft, setDraft] = useState<Draft>(() => { const template = TEMPLATES[1] ?? TEMPLATES[0]; if (!template) throw new Error("No room templates"); return room ? { title: room.title, description: room.description, published: room.published, data: room.data } : { title: "My new room", description: "", published: false, data: template.make() }; });
-  const [picked, setPicked] = useState(!!room);
+  const [draft, setDraft] = useState<Draft>(() => { const template = TEMPLATES.find((t) => t.id === templateId) ?? TEMPLATES[1] ?? TEMPLATES[0]; if (!template) throw new Error("No room templates"); return room ? { title: room.title, description: room.description, published: room.published, data: room.data } : { title: "My new room", description: "", published: false, data: template.make() }; });
+  const [picked, setPicked] = useState(!!room || !!TEMPLATES.find((t) => t.id === templateId));
   const [selected, setSelected] = useState<string | null>(null);
   const [tool, setTool] = useState<ObjType | null>(null);
   const [testing, setTesting] = useState(false);

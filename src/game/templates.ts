@@ -72,4 +72,16 @@ export const TEMPLATES: { id: string; name: string; desc: string; make: () => Ro
       return { settings: { ...DEFAULT_SETTINGS, theme: "noon" }, objects: objs };
     },
   },
+  {
+    id: "infinity", name: "Infinity NFT gallery", desc: "Endless dark gallery: lit NFT pedestals, framed screens and your live wallet gallery", make: () => {
+      const objs: RoomObject[] = [o("floor", 0, -20, -0.3, { w: 18, d: 56, color: "#0b0b0e" }), o("spawn", 0, 6)];
+      objs.push(o("wall", -9, -20, 0, { w: 56, h: 7, rot: 1, color: "#141418" }), o("wall", 9, -20, 0, { w: 56, h: 7, rot: 1, color: "#141418" }), o("wall", 0, -48, 0, { w: 18, h: 7, color: "#141418" }));
+      objs.push(o("screen", 0, -47.6, 1.4, { w: 9, h: 3.2, text: "INFINITY" }));
+      const urls = FEATURED_NFT_URLS.filter((u) => FEATURED_MODELS[u]).slice(0, 8);
+      urls.forEach((url, i) => { const x = i % 2 ? 4.5 : -4.5, z = -2 - Math.floor(i / 2) * 10; objs.push(o("platform", x, z, 0, { w: 2.6, d: 2.6, h: 0.5, color: "#1f1d24" }), o("nft", x, z, 0.5, { model: FEATURED_MODELS[url] ?? "", text: url, nftName: `Infinity #${i + 1}` }), o("lamp", x, z + 2)); });
+      [-6, -16, -26, -36].forEach((z, i) => objs.push(o("screen", i % 2 ? 8.6 : -8.6, z, 1.6, { rot: 1, w: 4, h: 2.4, text: "NFT" })));
+      objs.push(o("webview", 0, -40, 0.6, { w: 6, h: 3.4, text: "https://opensea.io" }), o("sofa", 0, -30));
+      return { settings: { ...DEFAULT_SETTINGS, theme: "night" }, objects: objs };
+    },
+  },
 ];

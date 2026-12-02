@@ -12,8 +12,10 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BoutiqueRouteImport } from './routes/boutique'
+import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as MallRouteImport } from './routes/mall'
 import { Route as MuseumRouteImport } from './routes/museum'
+import { Route as ApiImgRouteImport } from './routes/api/img'
 import { Route as AuthCallbackRouteImport } from './routes/auth.callback'
 import { Route as CreateIndexRouteImport } from './routes/create/index'
 import { Route as CreateIdRouteImport } from './routes/create/$id'
@@ -34,6 +36,11 @@ const BoutiqueRoute = BoutiqueRouteImport.update({
   path: '/boutique',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GalleryRoute = GalleryRouteImport.update({
+  id: '/gallery',
+  path: '/gallery',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MallRoute = MallRouteImport.update({
   id: '/mall',
   path: '/mall',
@@ -42,6 +49,11 @@ const MallRoute = MallRouteImport.update({
 const MuseumRoute = MuseumRouteImport.update({
   id: '/museum',
   path: '/museum',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiImgRoute = ApiImgRouteImport.update({
+  id: '/api/img',
+  path: '/api/img',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthCallbackRoute = AuthCallbackRouteImport.update({
@@ -69,8 +81,10 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRouteWithChildren
   '/boutique': typeof BoutiqueRoute
+  '/gallery': typeof GalleryRoute
   '/mall': typeof MallRoute
   '/museum': typeof MuseumRoute
+  '/api/img': typeof ApiImgRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/create/$id': typeof CreateIdRoute
   '/room/$id': typeof RoomIdRoute
@@ -80,8 +94,10 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRouteWithChildren
   '/boutique': typeof BoutiqueRoute
+  '/gallery': typeof GalleryRoute
   '/mall': typeof MallRoute
   '/museum': typeof MuseumRoute
+  '/api/img': typeof ApiImgRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/create/$id': typeof CreateIdRoute
   '/room/$id': typeof RoomIdRoute
@@ -92,8 +108,10 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/auth': typeof AuthRouteWithChildren
   '/boutique': typeof BoutiqueRoute
+  '/gallery': typeof GalleryRoute
   '/mall': typeof MallRoute
   '/museum': typeof MuseumRoute
+  '/api/img': typeof ApiImgRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/create/$id': typeof CreateIdRoute
   '/room/$id': typeof RoomIdRoute
@@ -105,8 +123,10 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/boutique'
+    | '/gallery'
     | '/mall'
     | '/museum'
+    | '/api/img'
     | '/auth/callback'
     | '/create/$id'
     | '/room/$id'
@@ -116,8 +136,10 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/boutique'
+    | '/gallery'
     | '/mall'
     | '/museum'
+    | '/api/img'
     | '/auth/callback'
     | '/create/$id'
     | '/room/$id'
@@ -127,8 +149,10 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/boutique'
+    | '/gallery'
     | '/mall'
     | '/museum'
+    | '/api/img'
     | '/auth/callback'
     | '/create/$id'
     | '/room/$id'
@@ -139,8 +163,10 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthRoute: typeof AuthRouteWithChildren
   BoutiqueRoute: typeof BoutiqueRoute
+  GalleryRoute: typeof GalleryRoute
   MallRoute: typeof MallRoute
   MuseumRoute: typeof MuseumRoute
+  ApiImgRoute: typeof ApiImgRoute
   CreateIdRoute: typeof CreateIdRoute
   RoomIdRoute: typeof RoomIdRoute
   CreateIndexRoute: typeof CreateIndexRoute
@@ -169,6 +195,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BoutiqueRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/gallery': {
+      id: '/gallery'
+      path: '/gallery'
+      fullPath: '/gallery'
+      preLoaderRoute: typeof GalleryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/mall': {
       id: '/mall'
       path: '/mall'
@@ -181,6 +214,13 @@ declare module '@tanstack/react-router' {
       path: '/museum'
       fullPath: '/museum'
       preLoaderRoute: typeof MuseumRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/img': {
+      id: '/api/img'
+      path: '/api/img'
+      fullPath: '/api/img'
+      preLoaderRoute: typeof ApiImgRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth/callback': {
@@ -228,8 +268,10 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthRoute: AuthRouteWithChildren,
   BoutiqueRoute: BoutiqueRoute,
+  GalleryRoute: GalleryRoute,
   MallRoute: MallRoute,
   MuseumRoute: MuseumRoute,
+  ApiImgRoute: ApiImgRoute,
   CreateIdRoute: CreateIdRoute,
   RoomIdRoute: RoomIdRoute,
   CreateIndexRoute: CreateIndexRoute,
