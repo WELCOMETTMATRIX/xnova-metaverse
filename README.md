@@ -1,3 +1,6 @@
+REMIX THIS PROJECT 
+https://lovable.dev/projects/26310578-923a-458f-8aba-f1529638a62f/remix
+
 XNOVA City
 A playable, open-source 3D metaverse experience with a shared avatar system, interactive spaces, social features, and a customizable commerce layer.
 
