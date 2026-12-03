@@ -108,9 +108,8 @@ Installation
 git clone <your-github-repository-url>
 cd <repository-folder>
 bun install
-Create a local environment file:
-cp .env.example .env.local
-Add the values for your own backend and integrations to .env.local, then start the development server:
+On Lovable, the app uses Lovable Cloud's managed connection environment; no user-created local environment file is required. Private integration credentials belong in Project Settings → Secrets, never in source code.
+For independent development outside Lovable, supply your own environment settings. An ignored `.env.local` based on the empty `.env.example` is optional. Then start the development server:
 bun run dev
 The development server uses the port assigned by the environment. Avoid hardcoding a local address into application links.
 Useful scripts
@@ -149,7 +148,7 @@ OpenSea and Printify integrations are intended to be extended or replaced. You c
 
 Product checkout may hand off to the external store. API access, account permissions, rate limits, and commercial terms are controlled by each provider.
 Environment variables and security
-Start with .env.example. The project may use these variables depending on the features and deployment you enable:
+Lovable manages this deployment's environment. Its generated `.env` contains public connection settings and must remain tracked for Lovable publishing; it must never contain private API credentials. `.env.example` documents variable names without values for independent setups. The project may use these variables depending on the features and deployment you enable:
 VITE_SUPABASE_URL=
 VITE_SUPABASE_PUBLISHABLE_KEY=
 VITE_SUPABASE_PROJECT_ID=
