@@ -1,189 +1,634 @@
 
 
 
-XNOVA City
-A playable, open-source 3D metaverse experience with a shared avatar system, interactive spaces, social features, and a customizable commerce layer.
+# 🌌 XNOVA CITY
 
-Created with Lovable. Built with code. Versioned on GitHub. Deployable with Vercel or Lovable Cloud.
+### Open-Source 3D Metaverse • Interactive Virtual Worlds • Multiplayer • Digital Commerce
 
-Remix this project in Lovable
+**Build your identity. Explore virtual worlds. Create experiences. Connect with the XNOVA universe.**
 
-The Remix link lets you create your own copy of the project in Lovable and customize it independently.
-Overview
-XNOVA City is a browser-based 3D world. A consistent citizen, movement system, outfits, and gear are shared across the city and its connected experiences—including HoloMall, Boutique, published rooms, and the Memexcorp Museum.
+[![XNOVA City](https://img.shields.io/badge/XNOVA%20CITY-3D%20METAVERSE-7957FF)](https://github.com/WELCOMETTMATRIX/XNOVA-SOLANAX)
+[![Multiplayer](https://img.shields.io/badge/Experience-Multiplayer-16A34A)](#-multiplayer-and-social-experience)
+[![Open Source](https://img.shields.io/badge/Open%20Source-MIT-green.svg)](LICENSE)
+[![Built With](https://img.shields.io/badge/Built%20With-Lovable-FF69B4)](https://lovable.dev/)
 
-The project was developed through Lovable, with source control and collaboration through GitHub, and deployment support for Vercel. Character behavior, movement, and animation logic are implemented in the project code.
-Highlights
-Area	What it includes
-3D world	Interactive city and connected environments
-Player system	Shared avatar selection, movement, camera, outfits, and equipment
-Character animation	Code-driven animation and animation playback for supported character models
-Customization	Character editor, accessories, colors, and gear
-Multiplayer	Shared presence and remote-citizen appearance data
-Commerce	Live Printify catalog integration and store checkout handoff
-NFT features	OpenSea data lookups and NFT gallery experiences
-Room creation	Create, edit, and publish room experiences from reusable templates
-Social features	Profiles, messages, friendships, and community features
-Authentication	Email and supported Google/Lovable sign-in flows
+🌐 **Project:** XNOVA City
 
 
-Technology stack
-Technology	Role
-Lovable	AI-assisted project creation and development workflow
-TypeScript	Application and gameplay logic
-React 19	UI and component architecture
-TanStack Start	Full-stack application framework
-TanStack Router	File-based routing and navigation
-Vite	Development server and build tooling
-React Three Fiber	React renderer for Three.js and 3D scenes
-Three.js	3D rendering, models, and scene utilities
-Drei	Helpers and abstractions for React Three Fiber
-React Three Postprocessing	Visual effects
-Tailwind CSS 4	Styling
-Radix UI	Accessible UI primitives
-Zustand	Client-side state management
-TanStack Query	Server-state and data-fetching utilities
-Supabase / Lovable Cloud	Backend, authentication, and application data
-Drizzle ORM / PostgreSQL	Database schema and database tooling where configured
-Bun	Package manager and project scripts
-Vitest	Automated tests
-ESLint / Prettier	Code quality and formatting
-GitHub	Source control and project collaboration
-Vercel	Full-stack deployment option
+💻 **Source Code:** https://github.com/WELCOMETTMATRIX/xnovasolanax
 
+---
 
-Project structure
-src/
-├── assets/           # Model and texture asset pointers, asset credits
-├── game/             # Avatar, movement, input, animation, and player systems
-├── routes/           # Application pages and route handlers
-└── ...               # UI, server functions, and shared application modules
+# 🌠 ABOUT XNOVA CITY
 
-drizzle/              # Database schema and migrations
-.env.example          # Environment variable template
-OPEN_SOURCE_SETUP.md  # Open-source setup and deployment notes
-README.md             # Project documentation
-Shared player and animation architecture
-The same player implementation is reused across the project's environments:
-- src/game/HumanAvatar.tsx — loads and prepares human character models and plays their animation clips.
-- src/game/robot/ — procedural robot geometry, materials, and keyframed animation.
-- src/game/Avatar.tsx — shared character selection and gear integration.
-- src/game/Accessories.tsx and src/game/accessories.ts — accessories, appearance options, and validation.
-- src/game/CitizenEditor.tsx and src/game/GearPicker.tsx — character and equipment customization UI.
-- src/game/sim.ts — movement, acceleration, sprint, jump, collision, and ground logic.
-- src/game/input.ts — keyboard, touch, joystick, and gamepad input.
-- src/game/PlayerRig.tsx — player update and follow-camera behavior.
-- src/game/Multiplayer.tsx — presence and remote player appearance data.
-Character models and textures use the project's committed Lovable asset references. Review src/assets/models/CREDITS.md for asset attribution and licensing.
-Worlds and routes
-Route	Experience
-/	XNOVA City, plaza, vehicles, help robot, NFT gallery, shop entrances, and in-world phone
-/mall	HoloMall flagship and live product catalog
-/boutique	Reusable Boutique experience
-/museum	Memexcorp Museum
-/create	Room and game template creation
-/create/$id	Editor for an existing room
-/room/$id	Published or owner-accessible room
-/auth	Sign-in
-/auth/callback	Authentication callback
+**XNOVA City** is an open-source, browser-based 3D metaverse designed to bring interactive virtual worlds, customizable characters, multiplayer experiences, digital commerce, and Web3 integrations together in one environment.
 
+Instead of navigating traditional websites and disconnected applications, users enter an interactive 3D city where their virtual identity can travel across connected environments.
 
-The in-world phone provides access to character, social, shop, world, studio, map, profile, settings, and XNOVA app features.
-Remix and customize the project
-You can use the public Lovable Remix link to create your own copy:
-1. Open the XNOVA City Remix page.
-2. Sign in to Lovable if prompted.
-3. Select Remix and create your own project copy.
-4. Customize the code, visual design, characters, worlds, integrations, or commerce features.
-5. Connect your copy to your own GitHub repository for source control.
-6. Configure your own backend and API credentials before deploying.
-7. Publish through Lovable, or connect the repository to Vercel and configure its environment.
-A Remix copy is a starting point for your own development. Do not assume it automatically transfers the original project's database, private credentials, OAuth configuration, API quotas, or hosted services. Set up resources under accounts you control or are authorized to use.
-Getting started locally
-Requirements
-- Bun
-- Git
-- A Supabase/Lovable Cloud backend configuration for features that require it
-Installation
-git clone <your-github-repository-url>
-cd <repository-folder>
+XNOVA City introduces a shared citizen system, allowing players to maintain consistent characters, outfits, accessories, and equipment across the virtual universe.
+
+From exploring the city plaza to visiting HoloMall, customizing characters in the Boutique, discovering digital collectibles in the Memexcorp Museum, or creating entirely new rooms, XNOVA City provides an expandable foundation for interactive digital experiences.
+
+**One identity. Multiple worlds. Infinite possibilities.**
+
+---
+
+# 🎯 PROJECT VISION
+
+XNOVA City aims to create an expandable digital universe where users can explore, interact, customize, socialize, and build their own experiences.
+
+### Core objectives
+
+- Create an immersive browser-based 3D metaverse.
+- Establish a consistent shared avatar system.
+- Support interactive virtual environments.
+- Introduce customizable characters, outfits, and equipment.
+- Enable multiplayer presence and remote citizen visualization.
+- Build interconnected virtual shopping experiences.
+- Integrate NFT discovery and digital collectibles.
+- Allow users to create and publish custom rooms.
+- Introduce social profiles, friendships, and messaging.
+- Support independent customization through open-source development.
+- Provide an expandable architecture for future virtual experiences.
+
+---
+
+# 🏙️ THE XNOVA UNIVERSE
+
+XNOVA City connects multiple virtual environments through one shared player architecture.
+
+## 1. XNOVA CITY — THE MAIN WORLD
+
+<PROJECT_IMAGE_PLACEHOLDER />
+
+The main environment serves as the central destination of the XNOVA universe.
+
+Explore an interactive city containing:
+
+- Central city plaza.
+- Virtual citizens.
+- Interactive vehicles.
+- Help robot.
+- NFT gallery.
+- Shopping entrances.
+- In-world smartphone interface.
+- Access to connected virtual experiences.
+
+The city acts as the central navigation environment for the platform.
+
+## 2. HOLOMALL — VIRTUAL COMMERCE
+
+Enter a virtual shopping environment designed to connect interactive 3D exploration with real-world product catalogs.
+
+Features include:
+
+- Flagship virtual shopping environment.
+- Live Printify product catalog integration.
+- Product discovery.
+- Store-related experiences.
+- External checkout handoff.
+- Expandable commerce architecture.
+
+Product availability and checkout depend on the configured external commerce provider.
+
+## 3. BOUTIQUE — CHARACTER CUSTOMIZATION
+
+Explore a dedicated environment for personalizing your virtual identity.
+
+The shared character architecture supports:
+
+- Character selection.
+- Accessories.
+- Appearance customization.
+- Outfit options.
+- Equipment selection.
+- Reusable character components.
+
+## 4. MEMEXCORP MUSEUM — DIGITAL ART AND NFT EXPLORATION
+
+Discover digital collectibles through an integrated NFT gallery experience.
+
+The museum provides a dedicated environment for NFT exploration and OpenSea data lookups.
+
+Features include:
+
+- NFT gallery experiences.
+- Collection information.
+- NFT data retrieval.
+- Digital artwork exploration.
+- OpenSea integration.
+
+## 5. XNOVA STUDIO — CREATE YOUR WORLD
+
+XNOVA City includes a room creation system designed to let users build and publish their own experiences.
+
+Features include:
+
+- Reusable room templates.
+- Room creation.
+- Room editing.
+- Published room experiences.
+- Owner-accessible rooms.
+- Expandable game and environment templates.
+
+Create an experience and make it part of the expanding XNOVA universe.
+
+---
+
+# 🧍 SHARED AVATAR SYSTEM
+
+One of the central architectural components of XNOVA City is its shared player implementation.
+
+The same player architecture is reused across the city and connected experiences.
+
+### Character system
+
+- Shared avatar selection.
+- Human character models.
+- Procedural robot characters.
+- Character equipment.
+- Accessories.
+- Appearance customization.
+- Animation playback.
+- Movement and physics logic.
+- Camera behavior.
+
+### Character architecture
+
+| File | Responsibility |
+|---|---|
+| `HumanAvatar.tsx` | Human character models and animation clips |
+| `robot/` | Procedural robot geometry and animation |
+| `Avatar.tsx` | Shared character selection and gear |
+| `Accessories.tsx` | Character accessories |
+| `accessories.ts` | Appearance options and validation |
+| `CitizenEditor.tsx` | Character customization interface |
+| `GearPicker.tsx` | Equipment selection |
+| `sim.ts` | Movement and simulation logic |
+| `input.ts` | Keyboard, touch, joystick, and gamepad input |
+| `PlayerRig.tsx` | Player updates and follow-camera behavior |
+| `Multiplayer.tsx` | Multiplayer presence and remote appearance data |
+
+### Animation system
+
+Character behavior and movement are implemented through project code.
+
+Supported character models can use their animation clips, while procedural robot characters use geometry, materials, and keyframed animation.
+
+Character and texture attribution: `src/assets/models/CREDITS.md`.
+
+---
+
+# 🎮 MOVEMENT AND CONTROLS
+
+XNOVA City provides an interactive movement system designed for multiple input devices.
+
+### Supported input systems
+
+- Keyboard.
+- Mouse.
+- Touch input.
+- Virtual joysticks.
+- Gamepads.
+
+### Player simulation
+
+The movement architecture includes:
+
+- Acceleration.
+- Sprinting.
+- Jumping.
+- Collision handling.
+- Ground detection.
+- Camera following.
+- Player input processing.
+
+The shared movement implementation is located in `src/game/`.
+
+---
+
+# 🌐 MULTIPLAYER AND SOCIAL EXPERIENCE
+
+XNOVA City includes shared presence infrastructure and social application features.
+
+### Multiplayer
+
+- Shared player presence.
+- Remote citizen appearance data.
+- Consistent avatar customization.
+- Multiplayer character visualization.
+
+### Social features
+
+- User profiles.
+- Messaging.
+- Friendships.
+- Calls.
+- Community features.
+
+Authentication supports email and configured Google/Lovable sign-in flows.
+
+Actual multiplayer and social functionality depends on the configured backend services.
+
+---
+
+# 🛍️ DIGITAL COMMERCE AND WEB3 INTEGRATIONS
+
+XNOVA City is designed with an extensible integration architecture.
+
+### Printify integration
+
+HoloMall and Boutique can connect to Printify for product catalog access and store-related experiences.
+
+- Product catalog retrieval.
+- Virtual commerce experiences.
+- Product discovery.
+- External checkout handoff.
+
+### OpenSea integration
+
+NFT experiences use OpenSea data lookups.
+
+- NFT and collection information.
+- Digital collectible discovery.
+- NFT gallery experiences.
+
+### Expandable commerce architecture
+
+The commerce layer can be adapted to other providers, including Shopify.
+
+However, alternative providers require their own implementation, credentials, server-side integration, and checkout configuration.
+
+---
+
+# 📱 IN-WORLD SMARTPHONE
+
+The virtual smartphone provides access to important XNOVA applications and experiences.
+
+Available application areas include:
+
+- Character.
+- Social.
+- Shop.
+- World.
+- Studio.
+- Map.
+- Profile.
+- Settings.
+- XNOVA applications.
+
+The phone functions as an in-world navigation interface connecting different platform features.
+
+---
+
+# 🗺️ APPLICATION ROUTES
+
+| Route | Experience |
+|---|---|
+| `/` | Main XNOVA City |
+| `/mall` | HoloMall flagship and product catalog |
+| `/boutique` | Character and commerce experience |
+| `/museum` | Memexcorp Museum |
+| `/create` | Room and game template creation |
+| `/create/$id` | Existing room editor |
+| `/room/$id` | Published or owner-accessible room |
+| `/auth` | Authentication |
+| `/auth/callback` | Authentication callback |
+
+---
+
+# 🏗️ PLATFORM ARCHITECTURE
+
+XNOVA City combines interactive 3D rendering, shared gameplay systems, full-stack application functionality, and backend integrations.
+
+```text
+XNOVA CITY
+│
+├── MAIN 3D WORLD
+│   ├── City Environment
+│   ├── Plaza
+│   ├── Vehicles
+│   ├── Interactive Objects
+│   └── In-World Smartphone
+│
+├── SHARED PLAYER SYSTEM
+│   ├── Human Avatars
+│   ├── Procedural Robots
+│   ├── Character Customization
+│   ├── Accessories and Gear
+│   ├── Animation System
+│   └── Movement Simulation
+│
+├── MULTIPLAYER
+│   ├── Shared Presence
+│   ├── Remote Citizens
+│   └── Appearance Synchronization
+│
+├── VIRTUAL EXPERIENCES
+│   ├── XNOVA City
+│   ├── HoloMall
+│   ├── Boutique
+│   ├── Memexcorp Museum
+│   └── Published Rooms
+│
+├── ROOM CREATION
+│   ├── Reusable Templates
+│   ├── Room Creation
+│   ├── Room Editing
+│   └── Room Publishing
+│
+├── DIGITAL INTEGRATIONS
+│   ├── OpenSea
+│   ├── Printify
+│   └── External Checkout
+│
+├── SOCIAL INFRASTRUCTURE
+│   ├── Authentication
+│   ├── Profiles
+│   ├── Friendships
+│   ├── Messaging
+│   └── Calls
+│
+└── APPLICATION INFRASTRUCTURE
+    ├── React 19
+    ├── TanStack Start
+    ├── React Three Fiber
+    ├── Three.js
+    ├── Supabase / Lovable Cloud
+    ├── PostgreSQL
+    └── Vercel / Lovable Deployment
+```
+
+---
+
+# ⚙️ TECHNOLOGY STACK
+
+| Technology | Purpose |
+|---|---|
+| React 19 | User interface |
+| TypeScript | Application and gameplay logic |
+| TanStack Start | Full-stack framework |
+| TanStack Router | File-based routing |
+| TanStack Query | Server-state management |
+| React Three Fiber | React-based 3D rendering |
+| Three.js | 3D graphics engine |
+| Drei | 3D utilities |
+| React Three Postprocessing | Visual effects |
+| Tailwind CSS 4 | Styling |
+| Radix UI | Accessible UI primitives |
+| Zustand | Client-side state management |
+| Supabase | Backend infrastructure |
+| Lovable Cloud | Managed backend and authentication |
+| Drizzle ORM | Database schema and tooling |
+| PostgreSQL | Persistent database |
+| Bun | Package management |
+| Vitest | Automated testing |
+| ESLint | Code quality |
+| Prettier | Code formatting |
+| GitHub | Version control |
+| Vercel | Deployment |
+
+---
+
+# 🚀 GETTING STARTED
+
+## Requirements
+
+- Bun.
+- Git.
+- Supabase or Lovable Cloud configuration for backend-dependent functionality.
+
+## 1. Clone the repository
+
+```bash
+git clone https://github.com/WELCOMETTMATRIX/xnovasolanax.git
+cd xnovasolanax
+```
+
+## 2. Install dependencies
+
+```bash
 bun install
-On Lovable, the app uses Lovable Cloud's managed connection environment; no user-created local environment file is required. Private integration credentials belong in Project Settings → Secrets, never in source code.
-For independent development outside Lovable, supply your own environment settings. An ignored `.env.local` based on the empty `.env.example` is optional. Then start the development server:
+```
+
+## 3. Configure the environment
+
+For independent development, use the provided environment template:
+
+```bash
+cp .env.example .env.local
+```
+
+Configure the required backend and integration settings.
+
+Lovable Cloud deployments use the managed connection environment.
+
+## 4. Start the development server
+
+```bash
 bun run dev
-The development server uses the port assigned by the environment. Avoid hardcoding a local address into application links.
-Useful scripts
-bun run dev
-bun run build
-bun run build:vercel
-bun run preview
-bun run test
-bun run lint
-bun run format
-The repository also documents type-checking and test commands in its project setup. Use the commands supported by the current checkout and lockfile.
-Deployment
-Lovable
-The standard bun run build produces the Lovable-compatible production build. Publish from the Lovable editor to deploy the application and its server functions using the configured Lovable infrastructure.
-Vercel
+```
+
+The development server uses the port assigned by the environment.
+
+---
+
+# 📦 AVAILABLE SCRIPTS
+
+| Command | Description |
+|---|---|
+| `bun run dev` | Start development server |
+| `bun run build` | Create production build |
+| `bun run build:vercel` | Build for Vercel deployment |
+| `bun run preview` | Preview production build |
+| `bun run test` | Run automated tests |
+| `bun run lint` | Run code linting |
+| `bun run format` | Format project files |
+
+---
+
+# 🔑 ENVIRONMENT CONFIGURATION
+
+XNOVA City uses public application configuration and private server-side integration credentials.
+
+| Variable | Visibility | Purpose |
+|---|---|---|
+| `VITE_SUPABASE_URL` | Public | Backend project URL |
+| `VITE_SUPABASE_PUBLISHABLE_KEY` | Public | Publishable backend key |
+| `VITE_SUPABASE_PROJECT_ID` | Public | Backend project identifier |
+| `SUPABASE_URL` | Server | Backend connection |
+| `SUPABASE_PUBLISHABLE_KEY` | Server configuration | Publishable backend key |
+| `SUPABASE_PROJECT_ID` | Server configuration | Project identifier |
+| `SUPABASE_SERVICE_ROLE_KEY` | Private | Privileged backend operations |
+| `OPENSEA_API_KEY` | Private | OpenSea API access |
+| `PRINTIFY_API_TOKEN` | Private | Printify catalog integration |
+
+### Important security requirements
+
+- Never expose private API credentials in client-side code.
+- Never use `VITE_` variables for private credentials.
+- Never commit private keys or tokens.
+- Configure integration secrets through your hosting provider.
+- Apply appropriate database policies and Row Level Security.
+- Use credentials belonging to accounts you control or are authorized to use.
+
+For Lovable deployments, configure private credentials through:
+
+**Project Settings → Secrets**
+
+See [`OPEN_SOURCE_SETUP.md`](OPEN_SOURCE_SETUP.md) for additional setup guidance.
+
+---
+
+# ☁️ DEPLOYMENT
+
+XNOVA City supports deployment through Lovable Cloud and Vercel.
+
+## Lovable deployment
+
+1. Open the public XNOVA City Remix page.
+2. Sign in to Lovable if required.
+3. Select Remix.
+4. Create your independent project copy.
+5. Configure your backend and integrations.
+6. Add private credentials through Project Settings → Secrets.
+7. Publish through Lovable.
+
+**Remix:** https://lovable.dev/projects/26310578-923a-458f-8aba-f1529638a62f/remix
+
+## Vercel deployment
+
 1. Push your project to GitHub.
 2. Import the repository into Vercel.
-3. Configure the required environment variables.
-4. Use bun run build as the build command.
-The project uses Nitro's Vercel output when VERCEL=1 is set. To run that build explicitly outside Vercel:
+3. Configure required environment variables.
+4. Use Bun for dependency installation.
+5. Set the production build command:
+
+```bash
+bun run build
+```
+
+For an explicit Vercel build outside the hosting environment:
+
+```bash
 bun run build:vercel
-The output is .vercel/output. This is a full-stack deployment, not a static single-page application. Keep the configured output and routing behavior; do not add generic SPA rewrites.
+```
 
-The current vercel.json includes a rewrite for hosted Lovable model and texture assets. If you fork or independently deploy the project, review that destination and update it to an asset host you control or have permission to use.
+The generated deployment output is:
 
-Managed Google/Lovable OAuth may rely on Lovable-hosted infrastructure and its OAuth proxy. Independent deployments may need their own OAuth setup. The in-app Lovable/Vercel selector links to external XNOVA applications; it does not change this project's backend or hosting provider.
-Backend and API integrations
-Service	Purpose	Configuration
-Supabase / Lovable Cloud	Authentication, profiles, rooms, friendships, messages, calls, and application data	Project URL and publishable key; backend configuration as required
-OpenSea	NFT and collection data lookups	OPENSEA_API_KEY for server-side features that require it
-Printify	Product catalog integration for HoloMall/Boutique and store-related experiences	PRINTIFY_API_TOKEN for server-side catalog access
-PostgreSQL	Persistent application data when configured through the backend	Configure through your own backend provider
+```text
+.vercel/output
+```
 
+**Important:** XNOVA City is a full-stack application, not a static-only SPA. Preserve the configured Nitro output and routing behavior.
 
-OpenSea and Printify integrations are intended to be extended or replaced. You can adapt the commerce layer to Shopify or another store platform by implementing the appropriate API/server-side integration and updating the catalog and checkout flow. The repository provides a customizable codebase; a new provider is not automatically configured simply by changing its name.
+Review `vercel.json` before independent deployment, particularly the hosted Lovable model and texture asset rewrite.
 
-Product checkout may hand off to the external store. API access, account permissions, rate limits, and commercial terms are controlled by each provider.
-Environment variables and security
-Lovable manages this deployment's environment. Its generated `.env` contains public connection settings and must remain tracked for Lovable publishing; it must never contain private API credentials. `.env.example` documents variable names without values for independent setups. The project may use these variables depending on the features and deployment you enable:
-VITE_SUPABASE_URL=
-VITE_SUPABASE_PUBLISHABLE_KEY=
-VITE_SUPABASE_PROJECT_ID=
+---
 
-SUPABASE_URL=
-SUPABASE_PUBLISHABLE_KEY=
-SUPABASE_PROJECT_ID=
-SUPABASE_SERVICE_ROLE_KEY=
+# 🔐 SECURITY
 
-OPENSEA_API_KEY=
-PRINTIFY_API_TOKEN=
-- VITE_* values are bundled for browser use. Only public URLs, project identifiers, and publishable keys belong there.
-- SUPABASE_SERVICE_ROLE_KEY, OPENSEA_API_KEY, and PRINTIFY_API_TOKEN are private server-side credentials.
-- Never add private keys to client code, room JSON, public repositories, or variables with a VITE_ prefix.
-- Use your own credentials and backend for your Remix copy.
-- Apply appropriate database policies and Row Level Security.
-- If a secret was committed, revoke or rotate it with its provider; deleting it from the latest commit does not remove it from Git history.
-See [OPEN_SOURCE_SETUP.md](OPEN_SOURCE_SETUP.md) for additional open-source deployment and security guidance.
-Open source and license
-XNOVA City is intended to be shared as an open-source project under the MIT License. See the LICENSE file for the license terms.
+XNOVA City uses a separation between public application configuration and private integration credentials.
 
-The MIT license applies to the project's licensed code. Third-party models, textures, fonts, and other assets remain subject to their respective licenses and attribution requirements. Review [CREDITS.md](src/assets/models/CREDITS.md) before redistributing assets.
+Security considerations:
 
-Contributions, forks, and custom implementations are welcome. When publishing a modified version, document your changes and preserve applicable license notices.
-Contributing
+- Private API credentials belong on the server.
+- Supabase service-role credentials must never enter browser bundles.
+- Database permissions should use appropriate Row Level Security policies.
+- OAuth configuration must be verified for independent deployments.
+- External integrations should use server-side requests where credentials are required.
+- Third-party model and texture assets must retain their required attribution.
+- Committed secrets must be revoked or rotated with their respective providers.
+
+Independent Remix deployments must configure their own authorized backend resources and integration credentials.
+
+Security and deployment documentation:
+
+[`OPEN_SOURCE_SETUP.md`](OPEN_SOURCE_SETUP.md)
+
+---
+
+# 🗺️ DEVELOPMENT ROADMAP
+
+XNOVA City is designed to grow through additional worlds, interactive systems, and community-created experiences.
+
+### Virtual universe
+
+- [x] Main interactive 3D city.
+- [x] Shared avatar architecture.
+- [x] Human character models.
+- [x] Procedural robot system.
+- [x] Character customization.
+- [x] Movement and camera systems.
+- [x] HoloMall experience.
+- [x] Boutique experience.
+- [x] Memexcorp Museum.
+- [x] In-world smartphone.
+
+### Social and multiplayer
+
+- [x] Shared presence infrastructure.
+- [x] Remote citizen appearance data.
+- [x] Profiles.
+- [x] Friendships.
+- [x] Messaging.
+- [x] Calls.
+
+### Creation and commerce
+
+- [x] Room creation architecture.
+- [x] Room editing.
+- [x] Published room experiences.
+- [x] Printify integration.
+- [x] OpenSea integration.
+- [ ] Expand virtual world environments.
+- [ ] Introduce additional room templates.
+- [ ] Expand character and equipment options.
+- [ ] Expand social experiences.
+- [ ] Support additional commerce providers.
+- [ ] Expand Web3 integrations.
+
+---
+
+# 🤝 CONTRIBUTING
+
+XNOVA City welcomes developers, designers, 3D artists, Web3 builders, and independent creators.
+
+### Contribution workflow
+
 1. Fork or Remix the project.
-2. Create a branch for your changes.
-3. Keep secrets out of source control.
-4. Test your changes and verify the production build.
-5. Submit a pull request or maintain your own fork.
-Roadmap
-The project is designed to be extended with additional worlds, room templates, character options, social experiences, store providers, and Web3 integrations. Specific future milestones may change as development continues.
-Credits
-- Created and developed with Lovable.
-- Source control and project collaboration through GitHub.
-- Deployment support through Vercel and Lovable Cloud.
-- Third-party model and texture credits are listed in src/assets/models/CREDITS.md.
-XNOVA City — Build your own world.
+2. Create a dedicated development branch.
+3. Implement your improvements.
+4. Keep private credentials out of source control.
+5. Test your changes.
+6. Verify the production build.
+7. Submit a pull request or maintain your own fork.
+
+Contributors should preserve applicable license notices and third-party asset attribution.
+
+---
+
+# 📜 LICENSE
+
+XNOVA City is intended to be distributed under the **MIT License**.
+
+The MIT License applies to the project's licensed code.
+
+Third-party character models, textures, fonts, and other assets remain subject to their respective licenses and attribution requirements.
+
+Review:
+
+- [`LICENSE`](LICENSE)
+- [`src/assets/models/CREDITS.md`](src/assets/models/CREDITS.md)
+
+---
+
+# 🌌 BUILD YOUR OWN WORLD
+
+XNOVA City is more than a virtual city. It is an open-source foundation for building interconnected digital environments, customizable identities, social experiences, and virtual commerce.
+
+Explore the city. Visit the museum. Enter HoloMall. Customize your citizen. Create new rooms. Expand the universe.
+
+**Your identity. Your experience. Your world.**
+
+# 🌌 XNOVA CITY — BUILD YOUR OWN WORLD.
